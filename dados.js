@@ -2,26 +2,28 @@
 // dados.js — Base de transporte do Ponto Seguro (T06)
 //
 // ATENÇÃO: DADOS SIMULADOS. As linhas, os horários e as baias abaixo
-// foram criados pela equipe para planejar e testar a v0.1. Não são
+// foram criados pela equipe para planejar e testar a v0.1 e a v0.2. Não são
 // horários oficiais: precisam ser confirmados com o Grande Recife
 // Consórcio / CTM e com a CTTU antes de qualquer uso real.
 // =====================================================================
 
 // Bairros de destino atendidos na v0.1 (RF01, RN03).
 // - linha: nome da linha corujão, ou null quando não há corujão direto (RN05)
-// - saidas: horários de saída em ordem, na noite de sexta ou sábado
+// - saidas: horários de saída em ordem, em qualquer noite (v0.2: todos
+//   os dias). Boa Viagem e Casa Amarela ganharam uma saída de madrugada
+//   porque o ponto agora funciona até 01h30.
 // - baia: local de embarque no Ponto Seguro
 const BAIRROS = [
   {
     nome: "Boa Viagem",
     linha: "CJ-01 Recife Antigo / Boa Viagem",
-    saidas: ["22h20", "23h00", "23h40", "00h20"],
+    saidas: ["22h20", "23h00", "23h40", "00h20", "01h00"],
     baia: "Baia 1",
   },
   {
     nome: "Casa Amarela",
     linha: "CJ-02 Recife Antigo / Casa Amarela",
-    saidas: ["22h30", "23h30", "00h30"],
+    saidas: ["22h30", "23h30", "00h30", "01h20"],
     baia: "Baia 2",
   },
   {
