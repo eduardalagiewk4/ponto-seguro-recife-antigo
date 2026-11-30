@@ -1,5 +1,5 @@
 // =====================================================================
-// horarios.js — Conversão de horários e próximo horário (T08, RN04)
+// horarios.js — Conversão de horários e próximo horário (T08, RN04, RN08)
 // =====================================================================
 
 // Converte o texto do campo de horário ("23:10") em minutos desde 00h00.
@@ -36,4 +36,11 @@ function proximaSaida(saidas, minutosConsulta) {
     }
   }
   return null;
+}
+
+// RN08 (v0.2): minutos entre o horário da consulta e a saída.
+// Usa saidaParaMinutosDaNoite(), então 00h20 conta como 24h20.
+// Exemplo: consulta 23:45 (1425) e saída 00h20 (1460) -> 35 minutos.
+function minutosDeEspera(saida, minutosConsulta) {
+  return saidaParaMinutosDaNoite(saida) - minutosConsulta;
 }

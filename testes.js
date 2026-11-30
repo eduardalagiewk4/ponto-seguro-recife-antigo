@@ -2,20 +2,24 @@
 // testes.js — Testes reproduzíveis dos critérios de aceitação (T11)
 //
 // Cada caso tem: entrada (bairro, dia, horário), resultado ESPERADO
-// (escrito antes, na entrega 1) e resultado OBSERVADO (o que a função
-// consultar() devolve agora). Se forem iguais, o teste passa.
+// (escrito antes, na entrega 1, e atualizado na v0.2 pela RN08) e
+// resultado OBSERVADO (o que a função consultar() devolve agora).
+// Se forem iguais, o teste passa.
+//
+// v0.2: nos resultados com corujão, o esperado passou a incluir a
+// espera em minutos e, quando ela passa de 30, "sugere app" (RN08).
 // Dias: 4 = quinta, 5 = sexta, 6 = sábado.
 // =====================================================================
 
 const CASOS = [
   { id: "CA02", descricao: "Fluxo principal", bairro: "Boa Viagem", dia: 5, horario: "23:10",
-    esperado: "Ativo · CJ-01 · 23h40 · Baia 1 · com rota" },
+    esperado: "Ativo · CJ-01 · 23h40 · Baia 1 · espera 30 min · com rota" },
   { id: "CA03", descricao: "Início da janela (22h00)", bairro: "Casa Amarela", dia: 5, horario: "22:00",
-    esperado: "Ativo · CJ-02 · 22h30 · Baia 2 · com rota" },
+    esperado: "Ativo · CJ-02 · 22h30 · Baia 2 · espera 30 min · com rota" },
   { id: "CA04", descricao: "Horário igual a uma saída", bairro: "Boa Viagem", dia: 6, horario: "23:00",
-    esperado: "Ativo · CJ-01 · 23h00 · Baia 1 · com rota" },
+    esperado: "Ativo · CJ-01 · 23h00 · Baia 1 · espera 0 min · com rota" },
   { id: "CA05", descricao: "Saída depois da meia-noite", bairro: "Boa Viagem", dia: 6, horario: "23:45",
-    esperado: "Ativo · CJ-01 · 00h20 · Baia 1 · com rota" },
+    esperado: "Ativo · CJ-01 · 00h20 · Baia 1 · espera 35 min · sugere app · com rota" },
   { id: "CA06", descricao: "Bairro sem corujão direto", bairro: "Madalena", dia: 5, horario: "23:00",
     esperado: "Ativo · aplicativo · com rota" },
   { id: "CA07", descricao: "Sem mais saídas na noite", bairro: "Olinda", dia: 6, horario: "23:55",
@@ -28,6 +32,13 @@ const CASOS = [
     esperado: "Erro: Escolha um bairro de destino." },
   { id: "EX01", descricao: "Exceção: horário inválido", bairro: "Boa Viagem", dia: 5, horario: "25:00",
     esperado: "Erro: Informe um horário válido, por exemplo 23:10." },
+  // ----- Novos na v0.2 (RN08: tempo de espera e sugestão de app) -----
+  { id: "CA11", descricao: "Espera longa (39 min)", bairro: "Boa Viagem", dia: 6, horario: "23:01",
+    esperado: "Ativo · CJ-01 · 23h40 · Baia 1 · espera 39 min · sugere app · com rota" },
+  { id: "CA12", descricao: "Limite da espera (31 min)", bairro: "Boa Viagem", dia: 5, horario: "23:09",
+    esperado: "Ativo · CJ-01 · 23h40 · Baia 1 · espera 31 min · sugere app · com rota" },
+  { id: "EX02", descricao: "Exceção: horário em branco", bairro: "Boa Viagem", dia: 5, horario: "",
+    esperado: "Erro: Informe um horário válido, por exemplo 23:10." },
 ];
 
 // Transforma o resultado de consultar() num texto curto, para comparar
@@ -38,7 +49,8 @@ function resumir(r) {
   const rota = r.rota ? " · com rota" : "";
   if (r.tipo === "app") return `Ativo · aplicativo${rota}`;
   const codigoDaLinha = r.linha.split(" ")[0];
-  return `Ativo · ${codigoDaLinha} · ${r.proximaSaida} · ${r.baia}${rota}`;
+  const app = r.sugestaoApp ? " · sugere app" : ""; // RN08 (v0.2)
+  return `Ativo · ${codigoDaLinha} · ${r.proximaSaida} · ${r.baia} · espera ${r.espera} min${app}${rota}`;
 }
 
 // CA01 é diferente: confere a lista de bairros cadastrados.
