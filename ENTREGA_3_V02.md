@@ -224,9 +224,9 @@ Cada integrante cola aqui o link do próprio commit da v0.2 e envia o mesmo link
 
 | Integrante | Contribuição técnica na v0.2 | Requisitos e regras | Como testou ou conferiu | Commit |
 |---|---|---|---|---|
-| Ana Luísa Raposo<br>@almar-sys | Alterou `dados.js` (limite de 30 min) e `consulta.js` (cálculo da espera e sugestão de app no resultado). | RF09 · RN05, RN08 | Conferiu à mão as esperas dos CA02 (30), CA12 (31) e CA11 (39) e testou no site o TM01 e o TM02. | *(colar o link)* |
-| Eduarda Stalliviere<br>@eduardalagiewk4 | Alterou a tela (`app.js`, `estilo.css`, `index.html`) para mostrar a espera e o quadro "Espera longa"; escreveu esta documentação e o README; criou a tag `v0.2`. | RF09 · RN08 · RNF01–RNF03 | Testou no celular o TM02 (sem rolagem horizontal) e o TM03 ("Saindo agora"); conferiu `testes.html` com 14 de 14. | *(colar o link)* |
-| Maria Luísa Barros<br>@marialuisaram0s | Alterou `horarios.js` (função `minutosDeEspera()`) e os testes (`testes.js`, `testes.html`): CA02–CA05 atualizados e CA11, CA12 e EX02 novos. | RF07, RF09 · RN03, RN04, RN08 | Rodou `testes.html` (14 de 14) e conferiu o CA05: 00h20 conta como 24h20, então a espera é 35 min, não negativa. | *(colar o link)* |
+| Ana Luísa Raposo<br>@almar-sys | Alterou `dados.js` (limite de 30 min) e `consulta.js` (cálculo da espera e sugestão de app no resultado). | RF09 · RN05, RN08 | Conferiu à mão as esperas dos CA02 (30), CA12 (31) e CA11 (39) e testou no site o TM01 e o TM02. | [7b2b0eb](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/7b2b0eb) |
+| Eduarda Stalliviere<br>@eduardalagiewk4 | Alterou a tela (`app.js`, `estilo.css`, `index.html`) para mostrar a espera e o quadro "Espera longa"; escreveu esta documentação e o README; criou a tag `v0.2`. | RF09 · RN08 · RNF01–RNF03 | Testou no celular o TM02 (sem rolagem horizontal) e o TM03 ("Saindo agora"); conferiu `testes.html` com 14 de 14. | [9acd314](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/9acd314) |
+| Maria Luísa Barros<br>@marialuisaram0s | Alterou `horarios.js` (função `minutosDeEspera()`) e os testes (`testes.js`, `testes.html`): CA02–CA05 atualizados e CA11, CA12 e EX02 novos. | RF07, RF09 · RN03, RN04, RN08 | Rodou `testes.html` (14 de 14) e conferiu o CA05: 00h20 conta como 24h20, então a espera é 35 min, não negativa. | [dfe36da](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/dfe36da) |
 
 ## 12 Registro de uso de IA
 
@@ -243,8 +243,8 @@ O código da v0.2 foi feito com o apoio do Claude, a partir da proposta da seç�
 
 ## 13 Checklist antes de enviar (30/11, até 23h59)
 
-- [ ] Os commits de cada integrante estão no repositório e os links foram colados na seção 11.
-- [ ] A tag `v0.2` foi criada no GitHub (Releases → Draft a new release → tag `v0.2`).
+- [x] Os commits de cada integrante estão no repositório e os links foram colados na seção 11.
+- [x] A tag `v0.2` foi criada no GitHub.
 - [ ] O site publicado mostra "Faltam X minutos" (fazer o TM01 pelo link).
 - [ ] `testes.html` publicado mostra **14 de 14**.
 - [ ] O repositório é público, ou o professor tem acesso de leitura.
