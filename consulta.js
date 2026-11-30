@@ -1,17 +1,18 @@
 // =====================================================================
 // consulta.js — Fluxo principal da consulta (RN02, RN03, RN05, RN06, RN08)
 //
-// Liga ENTRADA (bairro, dia, horário) -> REGRAS -> SAÍDA (resultado).
+// Liga ENTRADA (bairro, horário) -> REGRAS -> SAÍDA (resultado).
 // Usa os dados de dados.js e as funções de janela.js e horarios.js.
 // =====================================================================
 
-// Recebe o nome do bairro, o dia (0 = domingo ... 6 = sábado) e o
-// horário ("23:10"). Devolve um objeto com o "tipo" do resultado:
+// Recebe o nome do bairro e o horário ("23:10"). Na v0.2 o dia saiu
+// da consulta: o ponto funciona todos os dias (RN01).
+// Devolve um objeto com o "tipo" do resultado:
 //   "erro"     -> entrada inválida (RN03)
 //   "inativo"  -> fora da janela (RN01, RN02)
 //   "app"      -> sem corujão, indica aplicativo (RN05)
 //   "corujao"  -> linha, próximo horário, baia e espera (RN04, RN08)
-function consultar(nomeDoBairro, dia, horario) {
+function consultar(nomeDoBairro, horario) {
   // 1. Validar a entrada (RN03).
   if (!nomeDoBairro) {
     return { tipo: "erro", mensagem: "Escolha um bairro de destino." };
@@ -20,20 +21,17 @@ function consultar(nomeDoBairro, dia, horario) {
   if (!bairro) {
     return { tipo: "erro", mensagem: "Bairro não cadastrado. Escolha um bairro da lista." };
   }
-  if (!Number.isInteger(dia) || dia < 0 || dia > 6) {
-    return { tipo: "erro", mensagem: "Escolha um dia da semana válido." };
-  }
   const minutos = horarioParaMinutos(horario);
   if (minutos === null) {
     return { tipo: "erro", mensagem: "Informe um horário válido, por exemplo 23:10." };
   }
 
   // 2. O ponto está funcionando? (RN01) Se não, opções regulares (RN02).
-  if (!pontoAtivo(dia, minutos)) {
+  if (!pontoAtivo(minutos)) {
     return {
       tipo: "inativo",
       status: "Inativo",
-      mensagem: "O Ponto Seguro funciona só na sexta e no sábado, das 22h às 00h.",
+      mensagem: "O Ponto Seguro funciona todos os dias, das 22h até 01h30.",
       opcoes: OPCOES_REGULARES,
     };
   }

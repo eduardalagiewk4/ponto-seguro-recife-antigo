@@ -2,27 +2,16 @@
 // janela.js — Janela operacional do Ponto Seguro (T07, RN01)
 // =====================================================================
 
-// Números dos dias da semana usados pelo JavaScript (0 = domingo).
-const NOMES_DOS_DIAS = [
-  "Domingo",
-  "Segunda-feira",
-  "Terça-feira",
-  "Quarta-feira",
-  "Quinta-feira",
-  "Sexta-feira",
-  "Sábado",
-];
-const SEXTA = 5;
-const SABADO = 6;
+// v0.2: o ponto funciona TODOS OS DIAS (segunda a domingo), das 22h00
+// até 01h30. Por isso o dia da semana não entra mais na regra.
+const INICIO_DA_JANELA = 22 * 60;    // 22h00 = 1320 minutos desde 00h00
+const FIM_DA_JANELA = 1 * 60 + 30;   // 01h30 = 90 minutos desde 00h00
 
-// Início da janela: 22h00, em minutos desde 00h00.
-const INICIO_DA_JANELA = 22 * 60; // 1320
-
-// RN01: o ponto está ATIVO somente na sexta e no sábado, das 22h00 às 23h59.
-// - 22h00 está dentro (por isso ">=").
-// - 00h00 vale 0 minutos, então já fica fora: o ponto está inativo.
-function pontoAtivo(dia, minutos) {
-  const diaDeOperacao = dia === SEXTA || dia === SABADO;
-  const horarioDeOperacao = minutos >= INICIO_DA_JANELA;
-  return diaDeOperacao && horarioDeOperacao;
+// RN01 (v0.2): a janela atravessa a meia-noite, então tem dois trechos:
+// - das 22h00 às 23h59 -> minutos >= 1320 (22h00 está dentro);
+// - das 00h00 às 01h29 -> minutos < 90.
+// Às 01h30 o ponto já fechou, do mesmo jeito que na v0.1 00h00 já
+// ficava fora. Por isso usamos "<" e não "<=".
+function pontoAtivo(minutos) {
+  return minutos >= INICIO_DA_JANELA || minutos < FIM_DA_JANELA;
 }
