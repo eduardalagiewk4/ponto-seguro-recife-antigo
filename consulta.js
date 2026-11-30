@@ -1,5 +1,5 @@
 // =====================================================================
-// consulta.js — Fluxo principal da consulta (RN02, RN03, RN05, RN06)
+// consulta.js — Fluxo principal da consulta (RN02, RN03, RN05, RN06, RN08)
 //
 // Liga ENTRADA (bairro, dia, horário) -> REGRAS -> SAÍDA (resultado).
 // Usa os dados de dados.js e as funções de janela.js e horarios.js.
@@ -10,7 +10,7 @@
 //   "erro"     -> entrada inválida (RN03)
 //   "inativo"  -> fora da janela (RN01, RN02)
 //   "app"      -> sem corujão, indica aplicativo (RN05)
-//   "corujao"  -> linha, próximo horário e baia (RN04)
+//   "corujao"  -> linha, próximo horário, baia e espera (RN04, RN08)
 function consultar(nomeDoBairro, dia, horario) {
   // 1. Validar a entrada (RN03).
   if (!nomeDoBairro) {
@@ -64,13 +64,20 @@ function consultar(nomeDoBairro, dia, horario) {
     };
   }
 
-  // 6. Resultado com corujão: linha, próximo horário, baia e rota (RN04, RN06).
+  // 6. Tempo de espera (RN08, v0.2). Acima do limite, sugere também o app.
+  const espera = minutosDeEspera(proxima, minutos);
+  const sugerirApp = espera > LIMITE_DE_ESPERA;
+
+  // 7. Resultado com corujão: linha, próximo horário, baia, espera e rota
+  //    (RN04, RN06, RN08). sugestaoApp fica null quando a espera é curta.
   return {
     tipo: "corujao",
     status: "Ativo",
     linha: bairro.linha,
     proximaSaida: proxima,
     baia: bairro.baia,
+    espera: espera,
+    sugestaoApp: sugerirApp ? AREA_APP : null,
     rota: ROTA_LUMINOSA,
   };
 }

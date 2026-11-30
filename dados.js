@@ -53,6 +53,10 @@ const ROTA_LUMINOSA = [
   "Se precisar, fale com um(a) orientador(a) de colete.",
 ];
 
+// RN08 (v0.2): espera máxima, em minutos, antes de sugerir também o app.
+// A regra é "MAIOR que 30": com exatamente 30 minutos, não sugere.
+const LIMITE_DE_ESPERA = 30;
+
 // Orientação quando o ponto está inativo (RN02).
 const OPCOES_REGULARES =
   "Consulte as linhas regulares no site ou no app do Grande Recife Consórcio, ou use um aplicativo de transporte.";
