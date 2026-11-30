@@ -1,13 +1,15 @@
 // =====================================================================
 // app.js — Liga a tela às regras (T10)
-// Não tem regra de negócio própria: usa BAIRROS (dados.js),
-// pontoAtivo() (janela.js), proximaSaida() (horarios.js) e
-// consultar() (consulta.js) e só mostra os resultados na tela.
+// Não tem regra de negócio própria: usa BAIRROS e ROTA_LUMINOSA
+// (dados.js), pontoAtivo() (janela.js), proximaSaida() (horarios.js)
+// e consultar() (consulta.js) e só mostra os resultados na tela.
+//
+// v0.2: a página virou um "aplicativo" com 4 telas (abas embaixo),
+// os bairros viraram botões de toque e o campo Dia saiu (RN01 nova:
+// o ponto funciona todos os dias).
 // =====================================================================
 
 const formulario = document.getElementById("formulario");
-const campoBairro = document.getElementById("bairro");
-const campoDia = document.getElementById("dia");
 const campoHorario = document.getElementById("horario");
 const areaResultado = document.getElementById("resultado");
 
@@ -19,56 +21,59 @@ function criar(tag, classe, texto) {
   return elemento;
 }
 
-// Agora: dia da semana (0 = domingo) e minutos desde 00h00.
-function agora() {
+// Minutos desde 00h00 no relógio do aparelho.
+function minutosAgora() {
   const data = new Date();
-  return { dia: data.getDay(), minutos: data.getHours() * 60 + data.getMinutes() };
-}
-
-// "Sexta-feira" -> "sexta" ; "Sábado" -> "sábado"
-function diaCurto(numero) {
-  return NOMES_DOS_DIAS[numero].split("-")[0].toLowerCase();
+  return data.getHours() * 60 + data.getMinutes();
 }
 
 // ---------------------------------------------------------------------
-// Status do ponto na abertura da página (usa a RN01 de janela.js)
+// Abas: mostra uma tela e esconde as outras
 // ---------------------------------------------------------------------
-function proximaAbertura(dia, minutos) {
-  const diaDeOperacao = dia === SEXTA || dia === SABADO;
-  if (diaDeOperacao && minutos < INICIO_DA_JANELA) return "hoje às 22h";
-  for (let passo = 1; passo <= 7; passo++) {
-    const proximo = (dia + passo) % 7;
-    if (proximo === SEXTA || proximo === SABADO) {
-      return passo === 1 ? "amanhã às 22h" : `${diaCurto(proximo)} às 22h`;
-    }
+const abas = document.querySelectorAll(".aba");
+
+function mostrarTela(nome) {
+  for (const tela of document.querySelectorAll(".tela")) {
+    tela.hidden = tela.id !== `tela-${nome}`;
   }
-  return "sexta às 22h";
+  for (const aba of abas) {
+    if (aba.dataset.tela === nome) aba.setAttribute("aria-current", "page");
+    else aba.removeAttribute("aria-current");
+  }
+  window.scrollTo(0, 0);
 }
 
+for (const aba of abas) {
+  aba.addEventListener("click", () => mostrarTela(aba.dataset.tela));
+}
+
+// ---------------------------------------------------------------------
+// Status do ponto agora (usa a RN01 de janela.js)
+// ---------------------------------------------------------------------
 function mostrarStatusDoPonto() {
-  const { dia, minutos } = agora();
-  const caixa = document.getElementById("status-ponto");
-  const texto = document.getElementById("status-texto");
-  if (pontoAtivo(dia, minutos)) {
-    caixa.classList.add("ativo");
-    texto.textContent = "Ponto ativo agora, até 00h";
-  } else {
-    caixa.classList.add("inativo");
-    texto.textContent = `Ponto fechado agora · abre ${proximaAbertura(dia, minutos)}`;
-  }
+  const ativo = pontoAtivo(minutosAgora());
+  const classe = ativo ? "ativo" : "inativo";
+  document.getElementById("status-ponto").classList.add(classe);
+  document.getElementById("cartao-status").classList.add(classe);
+  document.getElementById("status-curto").textContent = ativo ? "Aberto" : "Fechado";
+  document.getElementById("status-titulo").textContent = ativo
+    ? "Ponto aberto agora"
+    : "Ponto fechado agora";
+  document.getElementById("status-detalhe").textContent = ativo
+    ? "Aberto até 01h30."
+    : "Abre às 22h.";
 }
 
 // ---------------------------------------------------------------------
-// Painel de saídas: mostra o sistema funcionando logo na abertura.
-// Com o ponto ativo, a próxima saída de cada linha (RN04).
-// Com o ponto fechado, a primeira saída da próxima noite de operação.
+// Tela Saídas: com o ponto aberto, a próxima saída de cada linha (RN04).
+// Com o ponto fechado, a primeira saída da noite.
 // ---------------------------------------------------------------------
 function mostrarPainel() {
-  const { dia, minutos } = agora();
-  const ativo = pontoAtivo(dia, minutos);
+  const minutos = minutosAgora();
+  const ativo = pontoAtivo(minutos);
   document.getElementById("painel-quando").textContent = ativo
-    ? "Agora"
-    : `Primeiras saídas · ${proximaAbertura(dia, minutos).replace(" às 22h", "")}`;
+    ? "Próximas saídas, agora"
+    : "Primeiras saídas, a partir das 22h";
 
   const corpo = document.getElementById("painel-linhas");
   for (const bairro of BAIRROS) {
@@ -78,11 +83,10 @@ function mostrarPainel() {
 
     const celulaLinha = criar("td");
     celulaLinha.append(criar("span", "p-linha", bairro.linha.split(" ")[0]));
-    const celulaHora = criar("td", saida ? "p-hora" : "p-hora encerrada", saida || "Encerrada");
     linha.append(
       celulaLinha,
       criar("td", "p-destino", bairro.nome),
-      celulaHora,
+      criar("td", saida ? "p-hora" : "p-hora encerrada", saida || "Encerrada"),
       criar("td", "p-baia", bairro.baia.replace("Baia ", "")),
     );
     corpo.append(linha);
@@ -93,22 +97,32 @@ function mostrarPainel() {
 // Formulário de consulta
 // ---------------------------------------------------------------------
 
-// RF01: lista de bairros vinda de dados.js.
+// RF01: um botão para cada bairro de dados.js (por dentro é um "radio":
+// só dá para escolher um).
 function preencherBairros() {
+  const lista = document.getElementById("lista-bairros");
   for (const bairro of BAIRROS) {
-    campoBairro.append(new Option(bairro.nome, bairro.nome));
+    const opcao = criar("label", "chip");
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "bairro";
+    radio.value = bairro.nome;
+    const texto = criar("span", "chip-texto", bairro.nome);
+    if (!bairro.linha) texto.append(criar("small", null, "só app"));
+    opcao.append(radio, texto);
+    lista.append(opcao);
   }
 }
 
-// RF02: dia e horário vêm do relógio do aparelho, mas podem ser mudados.
-function preencherDiaEHorario() {
-  NOMES_DOS_DIAS.forEach((nome, numero) => campoDia.append(new Option(nome, numero)));
+// RF02: o horário vem do relógio do aparelho, mas pode ser mudado.
+function preencherHorario() {
   const data = new Date();
-  campoDia.value = data.getDay();
   const hh = String(data.getHours()).padStart(2, "0");
   const mm = String(data.getMinutes()).padStart(2, "0");
   campoHorario.value = `${hh}:${mm}`;
 }
+
+document.getElementById("botao-agora").addEventListener("click", preencherHorario);
 
 // Um bloco "rótulo + valor" (ex.: Linha corujão / CJ-01 ...).
 function bloco(rotulo, valor) {
@@ -120,20 +134,20 @@ function bloco(rotulo, valor) {
   return item;
 }
 
-// RN08 (v0.2): texto do tempo de espera.
-function textoDaEspera(minutos) {
-  if (minutos === 0) return "Saindo agora";
-  if (minutos === 1) return "Falta 1 minuto";
-  return `Faltam ${minutos} minutos`;
-}
-
 function cartaoDaRota(passos) {
-  const cartao = criar("div", "rota entrando");
+  const cartao = criar("div", "rota");
   cartao.append(criar("h3", null, "Rota luminosa até o ponto"));
   const lista = criar("ol");
   for (const passo of passos) lista.append(criar("li", null, passo));
   cartao.append(lista);
   return cartao;
+}
+
+// RN08 (v0.2): texto do tempo de espera.
+function textoDaEspera(minutos) {
+  if (minutos === 0) return "Saindo agora";
+  if (minutos === 1) return "Falta 1 minuto";
+  return `Faltam ${minutos} minutos`;
 }
 
 function mostrarResultado(r, nomeDoBairro) {
@@ -163,7 +177,7 @@ function mostrarResultado(r, nomeDoBairro) {
   }
 
   if (r.tipo === "corujao") {
-    // RN04: próximo horário, linha e baia.
+    // RN04: próximo horário, linha e baia. RN08: tempo de espera.
     corpo.append(criar("p", "bilhete-rotulo", "Próximo ônibus"));
     corpo.append(criar("p", "bilhete-hora", r.proximaSaida));
     corpo.append(criar("p", "bilhete-espera", textoDaEspera(r.espera)));
@@ -203,15 +217,17 @@ function mostrarResultado(r, nomeDoBairro) {
 
 formulario.addEventListener("submit", (evento) => {
   evento.preventDefault();
-  const resultado = consultar(campoBairro.value, Number(campoDia.value), campoHorario.value);
-  mostrarResultado(resultado, campoBairro.value);
-  // No celular, leva a pessoa até o resultado.
-  if (window.matchMedia("(max-width: 959px)").matches) {
-    areaResultado.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  // Sem bairro marcado, o valor é "" e a consulta mostra o aviso (RN03).
+  const bairro = formulario.elements.bairro.value;
+  const resultado = consultar(bairro, campoHorario.value);
+  mostrarResultado(resultado, bairro);
+  // Leva a pessoa até o resultado.
+  const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  areaResultado.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "start" });
 });
 
 mostrarStatusDoPonto();
 mostrarPainel();
 preencherBairros();
-preencherDiaEHorario();
+preencherHorario();
+document.getElementById("rota-do-mapa").append(cartaoDaRota(ROTA_LUMINOSA));
