@@ -1,6 +1,6 @@
 # Ponto Seguro Recife Antigo
 
-Sistema de consulta de mobilidade noturna para quem sai da vida noturna do Bairro do Recife: a partir do bairro de destino, mostra se o Ponto Seguro está ativo, a linha corujão, o próximo horário e a baia de embarque, ou a alternativa por aplicativo, e como chegar ao ponto pela rota iluminada.
+Sistema de consulta de mobilidade noturna para quem sai da vida noturna do Bairro do Recife: a partir do bairro de destino, mostra se o Ponto Seguro está ativo, a linha corujão, o próximo horário, quanto tempo falta e a baia de embarque, ou a alternativa por aplicativo (também sugerida quando a espera passa de 30 minutos), e como chegar ao ponto pela rota iluminada.
 
 **Fundamentos de Programação — AV2 · Projeto Lentes · ADM Tech, CESAR School**
 **Lente 6 — Noite Segura, Cidade Viva · Squad Vaga-lumes Figitais (Grupo 6)**
@@ -27,7 +27,7 @@ Sistema de consulta de mobilidade noturna para quem sai da vida noturna do Bairr
 | `index.html`, `estilo.css`, `app.js` | Tela da consulta |
 | `consulta.js` | Fluxo da consulta (entrada → regras → resultado) |
 | `janela.js` | Regra de horário do ponto (RN01) |
-| `horarios.js` | Próximo horário (RN04) |
+| `horarios.js` | Próximo horário e tempo de espera (RN04, RN08) |
 | `dados.js` | Base simulada |
 | `testes.html`, `testes.js` | Testes dos critérios de aceitação |
 
@@ -35,6 +35,7 @@ Sistema de consulta de mobilidade noturna para quem sai da vida noturna do Bairr
 
 - [Entrega 1 — Definições e planejamento](ENTREGA_1_DEFINICOES.md) (17/11)
 - [Entrega 2 — Versão v0.1](ENTREGA_2_V01.md) (24/11)
+- [Entrega final — Versão v0.2](ENTREGA_3_V02.md) (01/12)
 
 ## Versões
 
@@ -42,7 +43,7 @@ Sistema de consulta de mobilidade noturna para quem sai da vida noturna do Bairr
 |---|---|---|
 | Definições | 17/11 | Entregue |
 | v0.1 | 24/11 | Tag `v0.1` |
-| v0.2 | 01/12 | A definir após a devolutiva |
+| v0.2 | 01/12 | Tag `v0.2`: tempo de espera e sugestão de app (RN08) |
 
 ## Recorte
 

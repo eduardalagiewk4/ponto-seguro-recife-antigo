@@ -120,6 +120,13 @@ function bloco(rotulo, valor) {
   return item;
 }
 
+// RN08 (v0.2): texto do tempo de espera.
+function textoDaEspera(minutos) {
+  if (minutos === 0) return "Saindo agora";
+  if (minutos === 1) return "Falta 1 minuto";
+  return `Faltam ${minutos} minutos`;
+}
+
 function cartaoDaRota(passos) {
   const cartao = criar("div", "rota entrando");
   cartao.append(criar("h3", null, "Rota luminosa até o ponto"));
@@ -159,12 +166,23 @@ function mostrarResultado(r, nomeDoBairro) {
     // RN04: próximo horário, linha e baia.
     corpo.append(criar("p", "bilhete-rotulo", "Próximo ônibus"));
     corpo.append(criar("p", "bilhete-hora", r.proximaSaida));
+    corpo.append(criar("p", "bilhete-espera", textoDaEspera(r.espera)));
     const dados = criar("dl", "bilhete-dados");
     dados.append(
       bloco("Linha corujão", r.linha),
       bloco("Onde embarcar", criar("span", "placa-baia", r.baia)),
     );
     corpo.append(dados);
+
+    // RN08: espera maior que 30 minutos -> sugere também o aplicativo.
+    if (r.sugestaoApp) {
+      const sugestao = criar("div", "sugestao-app");
+      sugestao.append(
+        criar("p", "sugestao-titulo", `Espera longa: mais de ${LIMITE_DE_ESPERA} minutos`),
+        criar("p", null, `Se preferir não esperar, peça um carro por aplicativo. ${r.sugestaoApp}`),
+      );
+      corpo.append(sugestao);
+    }
   }
 
   if (r.tipo === "app") {

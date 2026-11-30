@@ -445,6 +445,18 @@ input[type="time"]::-webkit-datetime-edit { padding: 0; }
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
+/* RN08 (v0.2): tempo de espera e sugestão de app */
+.bilhete-espera { margin: -8px 0 16px; color: var(--sodio-claro); font-size: 17px; font-weight: 700; }
+.sugestao-app {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--sodio);
+  background: var(--sodio-fundo);
+}
+.sugestao-app p { margin: 0; color: var(--texto-suave); }
+.sugestao-app .sugestao-titulo { margin-bottom: 4px; color: var(--sodio-claro); font-weight: 700; }
+
 .bilhete-mensagem { margin: 0 0 14px; font-size: 19px; font-weight: 700; line-height: 1.35; }
 .bilhete-texto { margin: 0; color: var(--texto-suave); }
 
