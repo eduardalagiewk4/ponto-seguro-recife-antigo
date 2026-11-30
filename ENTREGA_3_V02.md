@@ -94,9 +94,10 @@ Para verificar, atualizamos os testes que já existiam e criamos 7 casos novos: 
 | M16 | Status do ponto | Frase na abertura da página. | Pílula **Aberto/Fechado** no topo, visível em todas as abas, e cartão azul na tela Consultar. | Saber na hora se o ponto está funcionando. | Conferido abrindo o site fora da janela (mostra "Fechado" e "Abre às 22h"). |
 | M17 | Rota luminosa na tela Mapa | Só aparecia depois de uma consulta. | Também fica na aba Mapa, abaixo do esquema. | Quem quer só saber o caminho não precisa consultar. | TM08. |
 | M18 | Tempo de espera na tela | Não existia. | "Faltam X minutos" ou "Saindo agora", e o quadro "Espera longa" acima de 30 min. | RF09. | TM01, TM02, TM03. |
-| M19 | Atualização dos arquivos | Arquivos chamados sem versão. | `?v=0.2` no fim dos arquivos `.js` e `.css`. | Nos nossos testes, o navegador guardou o `janela.js` antigo e mostrou "Inativo" às 23h45. A versão no endereço obriga o navegador a baixar o arquivo novo. | Depois da mudança, TM02 mostrou "Ativo" com o cache limpo e sem limpar. |
+| M19 | Atualização dos arquivos | Arquivos chamados sem versão. | `?v=0.2` no fim dos arquivos `.js` e `.css` (`?v=0.2.1` no CSS e no símbolo depois da troca de cores). | Nos nossos testes, o navegador guardou o `janela.js` antigo e mostrou "Inativo" às 23h45. A versão no endereço obriga o navegador a baixar o arquivo novo. | Depois da mudança, TM02 mostrou "Ativo" com o cache limpo e sem limpar. |
+| M20 | **Paleta de cores** | Azul-marinho de fundo, placas azuis com filete branco, âmbar forte e texto branco-azulado. | **Grafite quente** de fundo, placas escuras com filete creme, âmbar mais suave (cor de latão), texto creme e estados em sálvia (ativo) e terracota (inativo). O símbolo do logo segue as mesmas cores. | A equipe achou o azul genérico, com "cara de IA". A nova paleta mantém a ideia da noite iluminada pelo poste de sódio, com menos saturação e mais contraste confortável para ler à noite. | Conferido nas 4 abas em 390 px; textos continuam legíveis sobre o fundo escuro. |
 
-O visual (cores âmbar dos postes, azul das placas de rua, fontes e símbolo) **foi mantido**. Mudou a organização, não a identidade.
+As fontes, o símbolo e a ideia visual (a noite iluminada pelo poste de sódio e a placa de rua com filete) **foram mantidos**. Mudaram a organização da tela e a paleta (M20), que saiu do azul para o grafite quente com âmbar suave.
 
 ## 5 Requisitos atualizados
 
@@ -299,16 +300,16 @@ Guilherme e João Pedro não participaram das entregas. As tarefas da v0.2 foram
 | T16 | `janela.js` | RN01 nova: todos os dias, 22h00 até 01h30 | RN01 | Ana Luísa |
 | T17 | `index.html` | Estrutura de aplicativo: 4 telas, abas, botões de bairro e botão Agora | RF01, RF02, RNF01–RNF03 | Maria Luísa (2ª parte) · Eduarda (1ª parte) |
 | T18 | `app.js` | Abas, botões de bairro, botão Agora, status no topo e rota na aba Mapa | RF01–RF06, RF09 | Ana Luísa (2ª parte) · Eduarda (1ª parte) |
-| T19 | `estilo.css` | Visual de aplicativo mantendo a identidade | RNF02, RNF03 | Eduarda |
+| T19 | `estilo.css`, `logo/*.svg` | Visual de aplicativo e paleta nova (grafite quente e âmbar suave) | RNF02, RNF03 | Eduarda |
 | T20 | `ENTREGA_3_V02.md`, `README.md`, tag `v0.2` | Documentação final, histórico e versão | — | Eduarda (revisão de todas) |
 
 ## 11 Registro individual de contribuição técnica
 
 | Integrante | Contribuição técnica na v0.2 | Requisitos e regras | Como testou ou conferiu | Commits |
 |---|---|---|---|---|
-| Ana Luísa Raposo<br>@almar-sys | **1ª parte:** `dados.js` (limite de 30 min) e `consulta.js` (espera e sugestão de app). **2ª parte:** `janela.js` (RN01 nova, todos os dias, 22h00 até 01h30), `consulta.js` (consulta sem o dia) e `app.js` (abas, botões de bairro, botão Agora). | RF01, RF02, RF09 · RN01, RN05, RN08 | Conferiu à mão os limites da janela (21h59, 22h00, 01h29, 01h30) e testou no site o TM02, o TM07 e o TM08 (troca de abas). | [7b2b0eb](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/7b2b0eb) · *(2ª parte: colar os links)* |
-| Eduarda Stalliviere<br>@eduardalagiewk4 | **1ª parte:** tela da espera e quadro "Espera longa". **2ª parte:** saídas de madrugada em `dados.js`, visual de aplicativo em `estilo.css`, esta documentação, o README e a tag `v0.2`. | RF09 · RN01, RN08 · RNF01–RNF03 | Testou no celular o TM02 (sem rolagem horizontal), o TM03 e o TM06 (00h40 → 01h00) e conferiu `testes.html` com 18 de 18. | [9acd314](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/9acd314) · *(2ª parte: colar os links)* |
-| Maria Luísa Barros<br>@marialuisaram0s | **1ª parte:** `minutosDeEspera()` e testes CA11, CA12 e EX02. **2ª parte:** `minutosDaNoite()` em `horarios.js`, testes CA13 a CA16 e casos sem o dia, e a estrutura de aplicativo em `index.html`. | RF01, RF07, RF09 · RN03, RN04, RN08 | Rodou `testes.html` (18 de 18), conferiu à mão o CA14 (00h40 = 24h40 → 01h00, 20 min) e testou no site o TM01 e o TM05. | [dfe36da](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/dfe36da) · *(2ª parte: colar os links)* |
+| Ana Luísa Raposo<br>@almar-sys | **1ª parte:** `dados.js` (limite de 30 min) e `consulta.js` (espera e sugestão de app). **2ª parte:** `janela.js` (RN01 nova, todos os dias, 22h00 até 01h30), `consulta.js` (consulta sem o dia) e `app.js` (abas, botões de bairro, botão Agora). | RF01, RF02, RF09 · RN01, RN05, RN08 | Conferiu à mão os limites da janela (21h59, 22h00, 01h29, 01h30) e testou no site o TM02, o TM07 e o TM08 (troca de abas). | [7b2b0eb](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/7b2b0eb) · [50a8361](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/50a8361) · [3c49f85](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/3c49f85) |
+| Eduarda Stalliviere<br>@eduardalagiewk4 | **1ª parte:** tela da espera e quadro "Espera longa". **2ª parte:** saídas de madrugada em `dados.js`, visual de aplicativo e paleta nova em `estilo.css` e no logo, esta documentação, o README e a tag `v0.2`. | RF09 · RN01, RN08 · RNF01–RNF03 | Testou no celular o TM02 (sem rolagem horizontal), o TM03 e o TM06 (00h40 → 01h00) e conferiu `testes.html` com 18 de 18. | [9acd314](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/9acd314) · [da3f805](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/da3f805) · [4c33f6d](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/4c33f6d) · *(paleta nova: colar o link)* |
+| Maria Luísa Barros<br>@marialuisaram0s | **1ª parte:** `minutosDeEspera()` e testes CA11, CA12 e EX02. **2ª parte:** `minutosDaNoite()` em `horarios.js`, testes CA13 a CA16 e casos sem o dia, e a estrutura de aplicativo em `index.html`. | RF01, RF07, RF09 · RN03, RN04, RN08 | Rodou `testes.html` (18 de 18), conferiu à mão o CA14 (00h40 = 24h40 → 01h00, 20 min) e testou no site o TM01 e o TM05. | [dfe36da](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/dfe36da) · [364e654](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/364e654) · [f81e463](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/f81e463) |
 
 ## 12 Registro de uso de IA
 
@@ -317,7 +318,8 @@ O código da v0.2 foi feito com o apoio do Claude, a partir da proposta da seç�
 - **O que a equipe aceitou:**
   - cada regra num lugar só: janela em `janela.js`, limite em `dados.js` e cálculo em `horarios.js`;
   - a função `minutosDaNoite()`, que trata a consulta de madrugada do mesmo jeito que as saídas;
-  - as 4 abas, mantendo as cores, as fontes e o símbolo do projeto.
+  - as 4 abas, mantendo as fontes e o símbolo do projeto;
+  - a troca do azul por grafite quente e âmbar suave, depois que a equipe achou o azul com "cara de IA" (M20).
 - **O que a equipe revisou e conferiu:**
   - o limite da espera é "**maior que** 30" (`>`), então o CA02 (30 min) não sugere app;
   - o fechamento às 01h30 usa "**menor que** 90" (`<`), então 01h30 é inativo, do mesmo jeito que 00h00 era inativo na v0.1;
@@ -329,8 +331,8 @@ O código da v0.2 foi feito com o apoio do Claude, a partir da proposta da seç�
 
 ## 13 Checklist antes de enviar (30/11, até 23h59)
 
-- [ ] Os commits da 2ª parte estão no repositório e os links foram colados na seção 11.
-- [ ] A tag `v0.2` aponta para o commit final.
+- [x] Os commits da 2ª parte estão no repositório e os links foram colados na seção 11.
+- [ ] A tag `v0.2` aponta para o commit final (mover de novo depois do commit da paleta).
 - [ ] O site publicado abre na aba Consultar, com os bairros em botões (fazer o TM01 pelo link).
 - [ ] `testes.html` publicado mostra **18 de 18**.
 - [ ] O repositório é público, ou o professor tem acesso de leitura.

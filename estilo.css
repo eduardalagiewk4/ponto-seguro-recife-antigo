@@ -1,31 +1,31 @@
 /* estilo.css — Interface do Ponto Seguro (T10, RNF01 a RNF07)
-   Linguagem: placa de rua esmaltada do Recife (azul com filete branco)
-   e a luz âmbar dos postes de sódio do Recife Antigo à noite.
+   Linguagem: placa de rua esmaltada (escura, com filete creme) e a luz
+   âmbar dos postes de sódio do Recife Antigo à noite.
    v0.2: layout de aplicativo (uma coluna, abas fixas embaixo). */
 
 :root {
-  /* Noite e placas */
-  --noite: #0d1829;
-  --noite-2: #13223a;
-  --noite-3: #1a2c48;        /* botões e campos sobre a noite */
-  --placa: #1c3d78;          /* azul das placas de rua */
-  --placa-escura: #142d59;
-  --filete: #e9eef7;         /* filete branco da placa */
-  --linha: #2a4166;
+  /* Noite: grafite quente, sem azul (v0.2) */
+  --noite: #131211;
+  --noite-2: #1b1a18;
+  --noite-3: #252320;        /* botões e campos sobre a noite */
+  --placa: #2a2621;          /* placa esmaltada escura (cartões de destaque) */
+  --placa-escura: #211e1a;
+  --filete: #ece4d6;         /* filete creme da placa */
+  --linha: #35312b;
 
-  /* Luz */
-  --sodio: #ffb43a;          /* poste de sódio */
-  --sodio-claro: #ffd48a;
-  --sodio-fundo: rgba(255, 180, 58, .12);
+  /* Luz: âmbar suave do poste de sódio, puxando para latão */
+  --sodio: #e0a656;
+  --sodio-claro: #efd3a4;
+  --sodio-fundo: rgba(224, 166, 86, .12);
 
-  /* Texto */
-  --texto: #eef2f8;
-  --texto-suave: #b4c0d3;
-  --texto-fraco: #8d9bb2;
+  /* Texto em tons de creme */
+  --texto: #f3eee6;
+  --texto-suave: #c2b9ac;
+  --texto-fraco: #968d81;
 
-  /* Estados */
-  --ativo: #5ee08f;
-  --inativo: #ff8d8d;
+  /* Estados, em tons apagados */
+  --ativo: #9ccfa6;          /* sálvia */
+  --inativo: #e39a8f;        /* terracota */
 
   /* Fontes */
   --f-sinal: "Overpass", "Segoe UI", system-ui, sans-serif;
@@ -62,7 +62,7 @@ body {
   padding-bottom: calc(var(--altura-abas) + env(safe-area-inset-bottom));
 }
 
-::selection { background: var(--sodio); color: #1b1203; }
+::selection { background: var(--sodio); color: #1d1408; }
 a { color: var(--sodio-claro); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--sodio); outline-offset: 3px; border-radius: 6px; }
 
@@ -120,9 +120,9 @@ h1, h2, h3 {
   color: var(--texto-suave);
 }
 .status-luz { width: 9px; height: 9px; border-radius: 50%; background: var(--texto-fraco); }
-.status-ponto.ativo { color: var(--ativo); border-color: rgba(94, 224, 143, .45); }
+.status-ponto.ativo { color: var(--ativo); border-color: rgba(156, 207, 166, .45); }
 .status-ponto.ativo .status-luz { background: var(--ativo); animation: piscar 2.4s ease-in-out infinite; }
-.status-ponto.inativo { color: var(--sodio-claro); border-color: rgba(255, 180, 58, .45); }
+.status-ponto.inativo { color: var(--sodio-claro); border-color: rgba(224, 166, 86, .45); }
 .status-ponto.inativo .status-luz { background: var(--sodio); }
 @keyframes piscar { 50% { opacity: .35; } }
 
@@ -140,7 +140,7 @@ h1, h2, h3 {
 
 /* ---------- Tela Consultar ---------- */
 
-/* Cartão de status: a placa azul com filete branco */
+/* Cartão de status: a placa esmaltada com filete creme */
 .cartao-status {
   margin-bottom: 26px;
   padding: 18px 20px;
@@ -159,9 +159,9 @@ h1, h2, h3 {
   font-size: 21px;
   line-height: 1.2;
 }
-.cartao-status.ativo .cartao-status-titulo { color: #9df0bd; }
+.cartao-status.ativo .cartao-status-titulo { color: #b9e0c0; }
 .cartao-status.inativo .cartao-status-titulo { color: var(--sodio-claro); }
-.cartao-status-texto { margin: 0; color: #c8d4ea; font-size: 14.5px; }
+.cartao-status-texto { margin: 0; color: #cfc5b6; font-size: 14.5px; }
 .cartao-status-texto strong { color: var(--filete); }
 
 .formulario { display: grid; gap: 22px; }
@@ -194,7 +194,7 @@ h1, h2, h3 {
   transition: border-color .15s ease, background-color .15s ease, color .15s ease;
 }
 .chip-texto small { margin-top: 3px; color: var(--texto-fraco); font-size: 13px; font-weight: 400; }
-.chip:hover .chip-texto { border-color: #4d6a99; }
+.chip:hover .chip-texto { border-color: #5a534a; }
 .chip input:checked + .chip-texto {
   border-color: var(--sodio);
   background: var(--sodio-fundo);
@@ -222,7 +222,7 @@ input {
   font-variant-numeric: tabular-nums;
   color-scheme: dark;
 }
-input:hover { border-color: #4d6a99; }
+input:hover { border-color: #5a534a; }
 /* Correção do campo de horário no celular: o input type="time"
    tem largura mínima própria no iOS e passava da caixa. */
 input[type="time"] { -webkit-appearance: none; appearance: none; line-height: 52px; }
@@ -254,16 +254,16 @@ input[type="time"]::-webkit-datetime-edit { padding: 0; }
   border: 0;
   border-radius: 14px;
   background: var(--sodio);
-  color: #1b1203;
+  color: #1d1408;
   font-family: var(--f-sinal);
   font-weight: 800;
   font-size: 19px;
   cursor: pointer;
-  box-shadow: 0 3px 0 #b97a12, 0 10px 22px rgba(0, 0, 0, .35);
+  box-shadow: 0 3px 0 #a8742f, 0 10px 22px rgba(0, 0, 0, .35);
   transition: background-color .15s ease, transform .1s ease, box-shadow .1s ease;
 }
 .botao:hover { background: var(--sodio-claro); }
-.botao:active { transform: translateY(2px); box-shadow: 0 1px 0 #b97a12, 0 4px 10px rgba(0, 0, 0, .35); }
+.botao:active { transform: translateY(2px); box-shadow: 0 1px 0 #a8742f, 0 4px 10px rgba(0, 0, 0, .35); }
 
 /* ---------- Resultado ---------- */
 .resultado { display: grid; gap: 14px; margin-top: 24px; scroll-margin-top: 64px; }
@@ -328,7 +328,7 @@ input[type="time"]::-webkit-datetime-edit { padding: 0; }
 .bilhete-dados dt { color: var(--texto-fraco); font-size: 13px; }
 .bilhete-dados dd { margin: 2px 0 0; font-weight: 700; overflow-wrap: anywhere; }
 
-/* A baia vira uma plaquinha azul de rua */
+/* A baia vira uma plaquinha de rua */
 .placa-baia {
   display: inline-block;
   padding: 4px 12px;
@@ -352,8 +352,8 @@ input[type="time"]::-webkit-datetime-edit { padding: 0; }
 .erro {
   padding: 16px 18px;
   border-radius: var(--raio);
-  border: 1px solid rgba(255, 141, 141, .55);
-  background: rgba(255, 141, 141, .08);
+  border: 1px solid rgba(227, 154, 143, .55);
+  background: rgba(227, 154, 143, .08);
 }
 .erro p { margin: 0; color: var(--inativo); font-weight: 700; }
 
@@ -398,7 +398,7 @@ input[type="time"]::-webkit-datetime-edit { padding: 0; }
   to { opacity: 1; transform: none; }
 }
 
-/* ---------- Tela Saídas: o painel azul ---------- */
+/* ---------- Tela Saídas: o painel (placa esmaltada) ---------- */
 .painel {
   margin: 8px 0 12px;
   padding: 18px 16px 14px;
@@ -419,26 +419,26 @@ input[type="time"]::-webkit-datetime-edit { padding: 0; }
   padding: 4px 6px 12px;
 }
 .painel-titulo { margin: 0; font-family: var(--f-sinal); font-weight: 900; font-size: 20px; }
-.painel-quando { margin: 0; color: #c8d4ea; font-size: 14px; }
+.painel-quando { margin: 0; color: #cfc5b6; font-size: 14px; }
 .painel-tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .painel-tabela th {
   padding: 6px;
   text-align: left;
-  color: #c8d4ea;
+  color: #cfc5b6;
   font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .06em;
-  border-bottom: 1px solid rgba(233, 238, 247, .35);
+  border-bottom: 1px solid rgba(236, 228, 214, .35);
 }
-.painel-tabela td { padding: 11px 6px; border-bottom: 1px solid rgba(233, 238, 247, .16); vertical-align: middle; }
+.painel-tabela td { padding: 11px 6px; border-bottom: 1px solid rgba(236, 228, 214, .16); vertical-align: middle; }
 .painel-tabela tr:last-child td { border-bottom: 0; }
 .p-linha {
   display: inline-block;
   padding: 2px 7px;
   border-radius: 5px;
   background: var(--sodio);
-  color: #1b1203;
+  color: #1d1408;
   font-family: var(--f-sinal);
   font-weight: 900;
   font-size: 14px;
@@ -446,9 +446,9 @@ input[type="time"]::-webkit-datetime-edit { padding: 0; }
 }
 .p-destino { font-weight: 700; }
 .p-hora { font-family: var(--f-sinal); font-weight: 900; font-size: 22px; color: var(--sodio-claro); white-space: nowrap; }
-.p-hora.encerrada { font-size: 14px; color: #c8d4ea; font-weight: 700; }
+.p-hora.encerrada { font-size: 14px; color: #cfc5b6; font-weight: 700; }
 .p-baia { font-weight: 700; white-space: nowrap; }
-.painel-legenda { margin: 10px 6px 4px; color: #c8d4ea; font-size: 13px; }
+.painel-legenda { margin: 10px 6px 4px; color: #cfc5b6; font-size: 13px; }
 .nota-simulada { margin: 0; color: var(--texto-fraco); font-size: 14px; }
 
 /* ---------- Tela Mapa ---------- */
@@ -462,10 +462,10 @@ input[type="time"]::-webkit-datetime-edit { padding: 0; }
   background: var(--noite-2);
 }
 .mapa svg { width: 100%; max-width: 420px; height: auto; justify-self: center; }
-.m-agua { fill: #10325f; }
-.m-rotulo-agua { fill: #8fb0dd; font: 700 12px var(--f-texto); text-anchor: middle; letter-spacing: .08em; }
+.m-agua { fill: #1f2725; }
+.m-rotulo-agua { fill: #a3aea6; font: 700 12px var(--f-texto); text-anchor: middle; letter-spacing: .08em; }
 .m-casario rect { opacity: .55; }
-.m-avenida { stroke: #3a5684; stroke-width: 14; stroke-linecap: round; }
+.m-avenida { stroke: #3d3832; stroke-width: 14; stroke-linecap: round; }
 .m-rotulo-av { fill: var(--texto-suave); font: 700 11px var(--f-texto); }
 .m-rota { fill: none; stroke: var(--sodio); stroke-width: 4; stroke-dasharray: 7 6; stroke-linecap: round; }
 .m-poste circle { fill: var(--sodio-claro); }
@@ -476,7 +476,7 @@ input[type="time"]::-webkit-datetime-edit { padding: 0; }
 .m-placa-filete { fill: none; stroke: var(--filete); stroke-width: 1.2; }
 .m-placa-texto { fill: var(--filete); font: 900 12px var(--f-sinal); text-anchor: middle; }
 .m-ponto { fill: var(--sodio); stroke: var(--noite); stroke-width: 3; }
-.m-ponto-p { fill: #1b1203; font: 900 13px var(--f-sinal); text-anchor: middle; }
+.m-ponto-p { fill: #1d1408; font: 900 13px var(--f-sinal); text-anchor: middle; }
 .m-baias rect { fill: var(--placa); stroke: var(--filete); stroke-width: 1.2; }
 .m-baia-texto { fill: var(--filete); font: 800 11px var(--f-sinal); text-anchor: middle; }
 .m-app { fill: var(--noite); stroke: var(--sodio); stroke-width: 1.5; stroke-dasharray: 3 3; }
