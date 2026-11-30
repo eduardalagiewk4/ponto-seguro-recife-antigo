@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d1829">
   <meta name="description" content="Consulte a linha corujão, o próximo horário e a baia de embarque no Ponto Seguro do Recife Antigo.">
   <title>Ponto Seguro Recife Antigo</title>
@@ -10,42 +10,59 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Overpass:wght@600;800;900&display=swap" rel="stylesheet">
   <link rel="icon" href="logo/simbolo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="estilo.css?v=0.2">
 </head>
 <body>
-  <a class="pular" href="#consulta">Pular para a consulta</a>
-
+  <!-- Barra do topo: marca e status do ponto (RN01) -->
   <header class="barra">
     <div class="barra-conteudo">
-      <a class="marca" href="#topo">
-        <img class="marca-simbolo" src="logo/simbolo.svg" alt="" width="32" height="32">
+      <span class="marca">
+        <img class="marca-simbolo" src="logo/simbolo.svg" alt="" width="30" height="30">
         <span>Ponto Seguro <span class="marca-local">Recife Antigo</span></span>
-      </a>
-      <nav aria-label="Seções">
-        <a href="#problema">O problema</a>
-        <a href="#mapa">Mapa</a>
-        <a class="barra-acao" href="#consulta">Consultar</a>
-      </nav>
+      </span>
+      <p id="status-ponto" class="status-ponto" role="status">
+        <span class="status-luz" aria-hidden="true"></span>
+        <span id="status-curto">…</span>
+      </p>
     </div>
   </header>
 
-  <main id="topo">
-    <!-- 1. Abertura: o ponto funcionando -->
-    <section class="abertura">
-      <div class="abertura-texto">
-        <h1>Saia da noite sabendo como voltar.</h1>
-        <p class="abertura-lead">Um ponto de espera iluminado, com orientadores, na Av. Alfredo Lisboa. Antes de sair do bar, veja qual corujão leva você para casa, a que horas ele passa e em qual baia embarcar.</p>
-        <p id="status-ponto" class="status-ponto" role="status">
-          <span class="status-luz" aria-hidden="true"></span>
-          <span id="status-texto">Verificando o horário do ponto…</span>
-        </p>
-        <a class="botao" href="#consulta">Consultar minha volta</a>
-        <p class="abertura-nota">Sextas e sábados, das 22h às 00h · entre o Paço do Frevo e o Terminal de Passageiros</p>
+  <main class="app">
+    <!-- ============ TELA 1: Consultar (abre primeiro) ============ -->
+    <section id="tela-consultar" class="tela" aria-labelledby="titulo-consultar">
+      <div id="cartao-status" class="cartao-status">
+        <p id="status-titulo" class="cartao-status-titulo">Verificando o horário do ponto…</p>
+        <p class="cartao-status-texto"><strong id="status-detalhe"></strong> Funciona todos os dias, das 22h até 01h30, na Av. Alfredo Lisboa, entre o Paço do Frevo e o Terminal de Passageiros.</p>
       </div>
 
-      <figure class="painel" aria-labelledby="painel-titulo">
+      <form id="formulario" class="formulario" novalidate>
+        <fieldset class="bairros">
+          <legend id="titulo-consultar">Para onde você vai?</legend>
+          <!-- RF01: os botões dos bairros são criados pelo app.js a partir de dados.js -->
+          <div id="lista-bairros" class="chips"></div>
+        </fieldset>
+
+        <div class="campo-horario">
+          <label for="horario">Horário da consulta</label>
+          <div class="horario-linha">
+            <input id="horario" name="horario" type="time" autocomplete="off">
+            <button id="botao-agora" class="botao-secundario" type="button">Agora</button>
+          </div>
+          <p class="dica">Vem do relógio do celular. Mude para testar outros horários.</p>
+        </div>
+
+        <button class="botao" type="submit">Ver minha volta</button>
+      </form>
+
+      <div id="resultado" class="resultado" aria-live="polite"></div>
+    </section>
+
+    <!-- ============ TELA 2: Saídas (painel) ============ -->
+    <section id="tela-saidas" class="tela" aria-labelledby="titulo-saidas" hidden>
+      <h1 id="titulo-saidas" class="tela-titulo">Saídas do ponto</h1>
+      <figure class="painel">
         <div class="painel-topo">
-          <p id="painel-titulo" class="painel-titulo">Saídas do Ponto Seguro</p>
+          <p class="painel-titulo">Corujões</p>
           <p id="painel-quando" class="painel-quando"></p>
         </div>
         <table class="painel-tabela">
@@ -54,96 +71,15 @@
           </thead>
           <tbody id="painel-linhas"></tbody>
         </table>
-        <figcaption class="painel-legenda">Horários simulados (v0.2). Madalena e Várzea: embarque por aplicativo.</figcaption>
+        <figcaption class="painel-legenda">Madalena e Várzea não têm corujão direto: embarque por aplicativo.</figcaption>
       </figure>
+      <p class="nota-simulada">Horários simulados pela equipe. Confirme na fonte oficial.</p>
     </section>
 
-    <!-- 2. O problema: o que a pesquisa de campo encontrou -->
-    <section id="problema" class="secao">
-      <div class="secao-cabeca">
-        <h2>O que vimos na rua</h2>
-        <p>Quando bares e eventos fecham, o público se espalha pela Av. Alfredo Lisboa. O problema não é chegar ao Recife Antigo. É sair dele com previsibilidade.</p>
-      </div>
-      <ol class="notas">
-        <li class="nota">
-          <p class="nota-tema">Iluminação</p>
-          <p class="nota-texto">Trecho com luz fraca e calçada irregular entre o Paço do Frevo e o Terminal de Passageiros.</p>
-        </li>
-        <li class="nota">
-          <p class="nota-tema">Informação</p>
-          <p class="nota-texto">Paradas sem abrigo e sem informação sobre as linhas noturnas e seus horários.</p>
-        </li>
-        <li class="nota">
-          <p class="nota-tema">Estratégias defensivas</p>
-          <p class="nota-texto">Chamada de vídeo e grupo compacto na Rua da Moeda (21/08, 23h45). Corrida de aplicativo de cerca de 250 m, pedida por medo.</p>
-        </li>
-      </ol>
-    </section>
-
-    <!-- 3. Como funciona: três paradas -->
-    <section class="secao">
-      <div class="secao-cabeca">
-        <h2>Três paradas até o embarque</h2>
-      </div>
-      <ol class="trajeto">
-        <li>
-          <span class="trajeto-ponto" aria-hidden="true">1</span>
-          <h3>Escolha o bairro</h3>
-          <p>Boa Viagem, Casa Amarela, Afogados, Olinda, Madalena ou Várzea.</p>
-        </li>
-        <li>
-          <span class="trajeto-ponto" aria-hidden="true">2</span>
-          <h3>Veja ônibus e baia</h3>
-          <p>A linha corujão, o próximo horário, quanto falta e onde embarcar. Espera longa ou sem corujão: o local do aplicativo.</p>
-        </li>
-        <li>
-          <span class="trajeto-ponto" aria-hidden="true">3</span>
-          <h3>Siga a rota iluminada</h3>
-          <p>O caminho mais claro do Polo da Alfândega até o ponto, com orientadores de colete.</p>
-        </li>
-      </ol>
-    </section>
-
-    <!-- 4. A consulta -->
-    <section id="consulta" class="secao consulta">
-      <div class="secao-cabeca">
-        <h2>Consulte sua volta</h2>
-        <p>O dia e o horário vêm do relógio do celular. Mude os dois para testar outros cenários.</p>
-      </div>
-
-      <div class="consulta-grade">
-        <form id="formulario" class="formulario" novalidate>
-          <label for="bairro">Bairro de destino</label>
-          <select id="bairro">
-            <option value="">Escolha o bairro</option>
-          </select>
-
-          <div class="linha-dupla">
-            <div class="campo">
-              <label for="dia">Dia</label>
-              <select id="dia"></select>
-            </div>
-            <div class="campo">
-              <label for="horario">Horário</label>
-              <input id="horario" type="time">
-            </div>
-          </div>
-
-          <button class="botao botao-cheio" type="submit">Consultar</button>
-        </form>
-
-        <div id="resultado" class="resultado" aria-live="polite">
-          <p class="resultado-vazio">O resultado aparece aqui: status do ponto, linha, horário, tempo de espera e baia.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Mapa esquemático -->
-    <section id="mapa" class="secao">
-      <div class="secao-cabeca">
-        <h2>Onde fica o ponto</h2>
-        <p>Do Polo da Alfândega até a Av. Alfredo Lisboa, pela rota mais iluminada.</p>
-      </div>
+    <!-- ============ TELA 3: Mapa e rota luminosa ============ -->
+    <section id="tela-mapa" class="tela" aria-labelledby="titulo-mapa" hidden>
+      <h1 id="titulo-mapa" class="tela-titulo">Onde fica o ponto</h1>
+      <p class="tela-texto">Do Polo da Alfândega até a Av. Alfredo Lisboa, pela rota mais iluminada.</p>
 
       <figure class="mapa">
         <svg viewBox="0 0 360 440" role="img" aria-labelledby="mapa-titulo mapa-desc">
@@ -227,30 +163,64 @@
           <p class="mapa-aviso">Esquema ilustrativo, fora de escala. Posições a validar em campo com a CTTU.</p>
         </figcaption>
       </figure>
+
+      <!-- RN06: os passos vêm de ROTA_LUMINOSA (dados.js), colocados pelo app.js -->
+      <div id="rota-do-mapa"></div>
+    </section>
+
+    <!-- ============ TELA 4: Sobre o projeto ============ -->
+    <section id="tela-sobre" class="tela" aria-labelledby="titulo-sobre" hidden>
+      <h1 id="titulo-sobre" class="tela-titulo">Saia da noite sabendo como voltar.</h1>
+      <p class="tela-texto">Quando bares e eventos fecham, o público se espalha pela Av. Alfredo Lisboa. O problema não é chegar ao Recife Antigo. É sair dele com previsibilidade.</p>
+
+      <h2 class="sobre-subtitulo">O que vimos na rua</h2>
+      <ul class="notas">
+        <li><strong>Iluminação.</strong> Trecho com luz fraca e calçada irregular entre o Paço do Frevo e o Terminal de Passageiros.</li>
+        <li><strong>Informação.</strong> Paradas sem abrigo e sem informação sobre as linhas noturnas e seus horários.</li>
+        <li><strong>Estratégias defensivas.</strong> Chamada de vídeo e grupo compacto na Rua da Moeda (21/08, 23h45). Corrida de aplicativo de cerca de 250 m, pedida por medo.</li>
+      </ul>
+
+      <h2 class="sobre-subtitulo">Como usar</h2>
+      <ol class="passos">
+        <li>Escolha o bairro para onde você vai.</li>
+        <li>Veja o corujão, o horário, quanto falta e a baia. Espera longa ou sem corujão: o local do aplicativo.</li>
+        <li>Siga a rota iluminada até o ponto, com orientadores de colete.</li>
+      </ol>
+
+      <div class="sobre-rodape">
+        <p><strong>Dados simulados.</strong> Linhas, horários e baias foram criados pela equipe e não são oficiais.</p>
+        <p>Squad Vaga-lumes Figitais · Lente 6, Noite Segura, Cidade Viva<br>Ana Luísa Raposo · Eduarda Stalliviere · Maria Luísa Barros<br>Fundamentos de Programação · ADM Tech · CESAR School</p>
+        <p><a href="testes.html">Ver testes automáticos (CA01 a CA16)</a> · <a href="https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo">Código no GitHub</a></p>
+      </div>
     </section>
   </main>
 
-  <footer class="rodape">
-    <div class="rodape-conteudo">
-      <div>
-        <p class="rodape-titulo">Ponto Seguro Recife Antigo</p>
-        <p>Squad Vaga-lumes Figitais · Lente 6, Noite Segura, Cidade Viva</p>
-        <p>Ana Luísa Raposo · Eduarda Stalliviere · Maria Luísa Barros</p>
-        <p>Fundamentos de Programação · ADM Tech · CESAR School</p>
-      </div>
-      <div>
-        <p><strong>Dados simulados.</strong> Linhas, horários e baias foram criados pela equipe e não são oficiais.</p>
-        <p><a href="testes.html">Ver testes automáticos (CA01 a CA12)</a></p>
-        <p><a href="https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo">Código no GitHub</a></p>
-      </div>
-    </div>
-  </footer>
+  <!-- Barra de abas embaixo, como num aplicativo -->
+  <nav class="abas" aria-label="Telas do aplicativo">
+    <button class="aba" type="button" data-tela="consultar" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      Consultar
+    </button>
+    <button class="aba" type="button" data-tela="saidas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+      Saídas
+    </button>
+    <button class="aba" type="button" data-tela="mapa">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+      Mapa
+    </button>
+    <button class="aba" type="button" data-tela="sobre">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg>
+      Sobre
+    </button>
+  </nav>
 
-  <!-- A ordem importa: dados e regras primeiro, tela por último. -->
-  <script src="dados.js"></script>
-  <script src="janela.js"></script>
-  <script src="horarios.js"></script>
-  <script src="consulta.js"></script>
-  <script src="app.js"></script>
+  <!-- A ordem importa: dados e regras primeiro, tela por último.
+       O "?v=0.2" obriga o navegador a baixar a versão nova dos arquivos. -->
+  <script src="dados.js?v=0.2"></script>
+  <script src="janela.js?v=0.2"></script>
+  <script src="horarios.js?v=0.2"></script>
+  <script src="consulta.js?v=0.2"></script>
+  <script src="app.js?v=0.2"></script>
 </body>
 </html>
