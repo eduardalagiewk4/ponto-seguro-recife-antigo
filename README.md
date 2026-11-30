@@ -24,10 +24,10 @@ Sistema de consulta de mobilidade noturna para quem sai da vida noturna do Bairr
 
 | Arquivo | Função |
 |---|---|
-| `index.html`, `estilo.css`, `app.js` | Tela da consulta |
+| `index.html`, `estilo.css`, `app.js` | Tela em forma de aplicativo: abas Consultar, Saídas, Mapa e Sobre |
 | `consulta.js` | Fluxo da consulta (entrada → regras → resultado) |
-| `janela.js` | Regra de horário do ponto (RN01) |
-| `horarios.js` | Próximo horário e tempo de espera (RN04, RN08) |
+| `janela.js` | Horário do ponto: todos os dias, 22h00 até 01h30 (RN01) |
+| `horarios.js` | Próximo horário, consulta de madrugada e tempo de espera (RN04, RN08) |
 | `dados.js` | Base simulada |
 | `testes.html`, `testes.js` | Testes dos critérios de aceitação |
 
@@ -43,11 +43,11 @@ Sistema de consulta de mobilidade noturna para quem sai da vida noturna do Bairr
 |---|---|---|
 | Definições | 17/11 | Entregue |
 | v0.1 | 24/11 | Tag `v0.1` |
-| v0.2 | 01/12 | Tag `v0.2`: tempo de espera e sugestão de app (RN08) |
+| v0.2 | 01/12 | Tag `v0.2`: tempo de espera (RN08), ponto todos os dias das 22h até 01h30 (RN01) e interface de aplicativo |
 
 ## Recorte
 
-Av. Alfredo Lisboa, entre o Paço do Frevo e o Terminal de Passageiros · sextas e sábados, das 22h às 00h.
+Av. Alfredo Lisboa, entre o Paço do Frevo e o Terminal de Passageiros · todos os dias, das 22h até 01h30 (v0.2; na v0.1 era sexta e sábado, das 22h às 00h).
 
 ## Integrantes
 

@@ -8,7 +8,13 @@
 
 > As linhas, os horários e as baias continuam sendo **dados simulados**, criados pela equipe (arquivo `dados.js`). Não são horários oficiais.
 
-**Resumo da v0.2.** Além do próximo horário, o resultado agora mostra **quantos minutos faltam** para o ônibus. Quando a espera passa de **30 minutos**, a solução sugere também o embarque por aplicativo. A mudança vem da regra nova **RN08**, proposta na seção 9 da entrega da v0.1. Para verificar, atualizamos os testes que já existiam e criamos 3 casos novos: **14 de 14 testes passaram**.
+**Resumo da v0.2.** A v0.2 tem três mudanças:
+
+1. **Tempo de espera (RN08, nova).** O resultado mostra quantos minutos faltam para o ônibus e, quando a espera passa de 30 minutos, sugere também o aplicativo.
+2. **Novo horário do ponto (RN01, alterada).** O ponto funciona **todos os dias, das 22h00 até 01h30**, e não só na sexta e no sábado das 22h às 00h. Como a janela agora passa da meia-noite, uma consulta às 00h40 conta como parte da mesma noite.
+3. **Interface de aplicativo.** Abas fixas embaixo (Consultar, Saídas, Mapa e Sobre), bairros em botões de toque e botão "Agora". O campo Dia saiu, porque o dia não muda mais o resultado.
+
+Para verificar, atualizamos os testes que já existiam e criamos 7 casos novos: **18 de 18 testes passaram**.
 
 ---
 
@@ -26,18 +32,20 @@
 
 ### Como acessar ou executar
 
-1. **Pelo link:** abrir o endereço da aplicação em qualquer navegador.
+1. **Pelo link:** abrir o endereço da aplicação em qualquer navegador. Ela abre na aba **Consultar**.
 2. **Sem internet:** no repositório, clicar em **Code → Download ZIP**, descompactar e abrir `index.html` no navegador.
 3. **Testes automáticos:** abrir `testes.html` (pelo link ou na pasta baixada). A página roda todos os casos e mostra o placar no topo.
-4. **Para testar outro dia ou horário:** na seção "Consulte sua volta", trocar os campos **Dia** e **Horário**. Eles vêm do relógio do aparelho, mas podem ser alterados à vontade.
+4. **Para testar outro horário:** na aba Consultar, mudar o campo **Horário da consulta**. Ele vem do relógio do aparelho; o botão **Agora** volta para o horário atual.
+5. **Se o site parecer antigo** depois de uma atualização, recarregar a página (no computador, Ctrl+F5).
 
 ## 2 Histórico de alterações e referência da v0.1
 
 | Versão | Data | O que mudou | Referência |
 |---|---|---|---|
 | Definições | 16/11/2026 | Usuário, recorte, RF01–RF08, RN01–RN07, CA01–CA10 e plano da v0.1. | [ENTREGA_1_DEFINICOES.md](ENTREGA_1_DEFINICOES.md) |
-| v0.1 | 23/11/2026 | Primeira versão funcionando: consulta por bairro, janela do ponto, próximo horário, app, rota luminosa e 11 testes automáticos. | Tag [`v0.1`](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/tree/v0.1) · [ENTREGA_2_V01.md](ENTREGA_2_V01.md) |
-| **v0.2** | **30/11/2026** | **RN08:** tempo de espera e sugestão de app quando a espera passa de 30 min. Esperado dos CA02–CA05 atualizado, CA11, CA12 e EX02 novos. | Tag `v0.2` · este documento |
+| v0.1 | 23/11/2026 | Primeira versão: consulta por bairro, janela do ponto (sexta e sábado, 22h às 00h), próximo horário, app, rota luminosa e 11 testes. | Tag [`v0.1`](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/tree/v0.1) · [ENTREGA_2_V01.md](ENTREGA_2_V01.md) |
+| v0.2, 1ª parte | 30/11/2026 | RN08: tempo de espera e sugestão de app acima de 30 min. 14 testes. | Commits `dfe36da`, `7b2b0eb`, `9acd314` |
+| **v0.2, 2ª parte** | **30/11/2026** | **RN01 nova (todos os dias, 22h00 até 01h30), saídas da madrugada, consulta sem o dia e interface de aplicativo. 18 testes.** | **Tag `v0.2` · este documento** |
 
 **Como ver a v0.1 preservada.** O código da v0.1 continua no repositório, na tag `v0.1`: abrir o link da tag acima, clicar em **Code → Download ZIP** e abrir o `index.html` dessa pasta. O documento da v0.1 ([ENTREGA_2_V01.md](ENTREGA_2_V01.md)) **não foi alterado**: os resultados registrados lá são os da v0.1. O GitHub Pages publica só a versão mais recente (v0.2).
 
@@ -45,27 +53,50 @@
 
 | Incluído na v0.2 | Continua fora |
 |---|---|
-| Tudo o que a v0.1 já fazia (RF01 a RF07, RN01 a RN06), sem mudança de comportamento, exceto o acréscimo da espera. | Modo orientador, com senha e registro do tipo de transporte (RF08, RN07): fica para uma próxima versão. |
-| **Novo:** tempo de espera, em minutos, até o próximo corujão (RF09, RN08). | Horários reais, integração com API do Grande Recife Consórcio ou GPS. |
-| **Novo:** sugestão de app quando a espera é maior que 30 minutos, mantendo a linha, o horário e a baia na tela (RN08). | Pedido de corrida dentro do sistema. |
-| **Novo:** casos de teste CA11, CA12 e EX02; CA02 a CA05 atualizados com a espera. | Mapa interativo e mais de um ponto seguro. |
-| Textos da tela atualizados (passo 2 da página, legenda do painel, link dos testes). | Cadastro de usuários e coleta de dados pessoais (RNF06 continua valendo). |
+| Tudo o que a v0.1 já fazia: lista de bairros, status do ponto, próximo horário, alternativa por app, rota luminosa e aviso de entrada inválida (RF01 a RF07). | Modo orientador, com senha e registro do tipo de transporte (RF08, RN07). |
+| **Novo:** tempo de espera e sugestão de app quando a espera passa de 30 minutos (RF09, RN08). | Horários reais, integração com a API do Grande Recife Consórcio ou GPS. |
+| **Alterado:** o ponto funciona todos os dias, das 22h00 até 01h30 (RN01), com saídas de madrugada na base simulada. | Pedido de corrida dentro do sistema. |
+| **Alterado:** a consulta usa só bairro e horário (RF02); o campo Dia saiu. | Mapa interativo com GPS e mais de um ponto seguro. |
+| **Novo:** interface de aplicativo com 4 abas, bairros em botões e botão "Agora". | Cadastro de usuários e coleta de dados pessoais (RNF06 continua valendo). |
+| **Novo:** casos CA11 a CA16 e EX02; CA02 a CA05 e CA08 atualizados. | Instalação como aplicativo (PWA) e uso sem internet depois da primeira visita. |
 
-**Por que a RN08 e não o modo orientador.** A RN08 resolve uma dúvida do usuário principal na hora de ir embora (esperar ou pedir um carro). É uma mudança pequena, que reaproveita as funções da v0.1 e pode ser testada com entradas fixas. O modo orientador precisaria de senha e de registro de dados, mais trabalho do que cabia na semana.
+**Por que essas mudanças.**
+- **RN08:** responde a dúvida de quem está indo embora, entre esperar e pedir um carro. Na pesquisa de campo, a espera no escuro levava às estratégias defensivas.
+- **RN01 nova:** a dispersão do público não acontece só na sexta e no sábado nem termina à meia-noite. Na observação de campo de 21/08, o grupo com chamada de vídeo estava na Rua da Moeda às 23h45, perto do fim da antiga janela. Estender até 01h30 cobre quem sai depois da meia-noite.
+- **Interface de aplicativo:** o usuário consulta pelo celular na hora de ir embora. Abrir direto na consulta e tocar no bairro em vez de abrir uma lista deixa o caminho mais curto.
 
 ## 4 Mudanças entre v0.1 e v0.2
 
+### 4.1 Regras e dados
+
 | # | Item | Antes (v0.1) | Depois (v0.2) | Justificativa | Como foi verificado |
 |---|---|---|---|---|---|
-| M1 | Regra de espera | Não existia. | **RN08:** espera = próximo horário − horário da consulta, em minutos. Se for **maior que 30**, sugere também o app. Com exatamente 30, não sugere. | Na pesquisa de campo, a espera no escuro levava às estratégias defensivas. Saber "faltam 35 minutos" ajuda a decidir entre esperar e pedir um carro. | CA02 (30 min, sem app), CA12 (31 min, com app) e CA11 (39 min, com app). |
-| M2 | Requisito | RF01 a RF08. | **RF09** novo: exibir o tempo de espera e sugerir app quando a espera é longa. | Registrar o comportamento novo como requisito, com regra e critério ligados a ele. | CA11 e CA12. |
-| M3 | Resultado com corujão (`consulta.js`) | Devolvia linha, próximo horário, baia e rota. | Devolve também `espera` (minutos) e `sugestaoApp` (local do app, ou vazio quando a espera é curta). | A tela e os testes precisam da espera calculada num lugar só, junto das outras regras. | Testes automáticos (`testes.html`). |
-| M4 | Cálculo (`horarios.js`) | Só encontrava o próximo horário. | Nova função `minutosDeEspera()`. Reaproveita a conversão da RN04, então 00h20 conta como 24h20. | Sem isso, uma consulta às 23h45 com saída às 00h20 daria espera negativa. | CA05: 23h45 → 00h20 dá **35 min**, não −1405. |
-| M5 | Limite (`dados.js`) | Não existia. | Constante `LIMITE_DE_ESPERA = 30`. | O valor fica num lugar só e é fácil de mudar depois de validar com usuários. | CA02 e CA12 testam os dois lados do limite. |
-| M6 | Tela (`app.js`, `estilo.css`) | Mostrava "Próximo ônibus", linha e baia. | Mostra também "Faltam X minutos" (ou "Saindo agora" com 0) e, acima de 30 min, o quadro **"Espera longa"** com o local do app. | RF09. A linha, o horário e a baia continuam na tela; o app é só uma opção a mais. | Teste manual TM02 em 390 px de largura, sem rolagem horizontal (RNF02). |
-| M7 | Esperado do **CA05** | Ativo · CJ-01 · 00h20 · Baia 1 · com rota | Ativo · CJ-01 · 00h20 · Baia 1 · **espera 35 min · sugere app** · com rota | Com a RN08, uma espera de 35 min passa a sugerir app. É o único critério antigo cujo comportamento mudou. | `testes.html` e teste manual TM02. |
-| M8 | Esperado dos **CA02, CA03, CA04** | Sem a espera. | Com a espera: 30, 30 e 0 min, **sem** sugestão de app. | O resumo dos testes passou a conferir também a espera. O resto do resultado não mudou. | `testes.html`. |
-| M9 | Testes novos | 11 testes (CA01–CA10, EX01). | 14 testes: + **CA11**, **CA12** e **EX02** (horário em branco). | Cobrir a regra nova e o seu limite, e mais uma entrada inválida. | `testes.html`: 14 de 14. |
+| M1 | Regra de espera | Não existia. | **RN08:** espera = próximo horário − horário da consulta, em minutos. Se for **maior que 30**, sugere também o app. Com exatamente 30, não sugere. | Ajudar a decidir entre esperar e pedir um carro. | CA02 (30 min, sem app), CA12 (31, com app), CA11 (39, com app). |
+| M2 | Requisito de espera | RF01 a RF08. | **RF09** novo: exibir a espera e sugerir app quando ela é longa. | Registrar o comportamento novo como requisito. | CA11 e CA12. |
+| M3 | **Janela do ponto (RN01)** | Sexta e sábado, das 22h00 às 23h59. 00h00 já era inativo. | **Todos os dias, das 22h00 até 01h29.** 01h30 já é inativo. | Atender a dispersão de todos os dias e de quem sai depois da meia-noite. | CA03 (22h00 ativo), CA09 (21h59 inativo), CA13 (00h00 agora ativo), CA15 (01h29 ativo), CA16 (01h30 inativo). |
+| M4 | Função `pontoAtivo()` (`janela.js`) | `pontoAtivo(dia, minutos)`: dia 5 ou 6 **e** minutos ≥ 1320. | `pontoAtivo(minutos)`: minutos ≥ 1320 **ou** minutos < 90. | A janela atravessa a meia-noite, então são dois trechos ligados por "ou". | CA13 a CA16; troca proposital de `<` por `<=` fez o CA16 falhar (seção 9.3). |
+| M5 | Consulta de madrugada (`horarios.js`) | O horário da consulta não passava da meia-noite (o ponto fechava às 00h). | Nova função `minutosDaNoite()`: horário antes do meio-dia ganha +24h, como já acontecia com as saídas. | Sem isso, às 00h40 o sistema mostraria 22h20 como "próximo" e uma espera negativa. | CA14 (00h40 → 01h00, 20 min); sem a função, CA13 a CA15 falham (seção 9.3). |
+| M6 | Saídas simuladas (`dados.js`) | Última saída: 00h20 (CJ-01) e 00h30 (CJ-02). | **CJ-01 ganha 01h00 e CJ-02 ganha 01h20.** | Com o ponto até 01h30, era preciso haver corujão depois da meia-noite. | CA14 (01h00) e CA15 (depois de 01h20 → app). |
+| M7 | Consulta sem o dia (`consulta.js`, RF02) | `consultar(bairro, dia, horario)`; o dia era validado. | `consultar(bairro, horario)`; o dia saiu da regra e da tela. | O dia não muda mais o resultado; manter o campo confundiria o usuário. | Todos os testes passaram a usar só bairro e horário (18 de 18). |
+| M8 | **CA08** | Quinta, 23h00 → **Inativo**. | **15h00 → Inativo.** Quinta às 23h00 agora é **Ativo**. | Com a RN01 nova, o dia não deixa o ponto inativo; o caso "fora da janela" passou a ser um horário da tarde. | `testes.html`. |
+| M9 | Mensagem do ponto inativo | "O Ponto Seguro funciona só na sexta e no sábado, das 22h às 00h." | "O Ponto Seguro funciona todos os dias, das 22h até 01h30." | Acompanhar a RN01 nova. | CA08, CA16, TM04. |
+| M10 | Esperado do **CA05** | Ativo · CJ-01 · 00h20 · Baia 1 · com rota | Ativo · CJ-01 · 00h20 · Baia 1 · **espera 35 min · sugere app** · com rota | Consequência da RN08: 35 min passa do limite. | `testes.html`, TM02. |
+| M11 | Esperado dos **CA02, CA03, CA04** | Sem a espera. | Com a espera: 30, 30 e 0 min, sem sugestão de app. | O resumo dos testes passou a conferir a espera. | `testes.html`. |
+| M12 | Testes | 11 testes (CA01–CA10, EX01). | **18 testes**: + CA11, CA12, EX02 (RN08) e CA13 a CA16 (RN01 nova). | Cobrir as regras novas e os seus limites. | `testes.html`: 18 de 18. |
+
+### 4.2 Interface
+
+| # | Item | Antes (v0.1) | Depois (v0.2) | Justificativa | Como foi verificado |
+|---|---|---|---|---|---|
+| M13 | Organização da página | Página longa: abertura, problema, como funciona, consulta, mapa e rodapé. A consulta ficava no meio. | **4 telas com abas fixas embaixo:** Consultar (abre primeiro), Saídas, Mapa e Sobre. | Cara de aplicativo: a tarefa principal fica na primeira tela, sem rolar. | TM08: trocar de aba mostra só a tela escolhida. |
+| M14 | Escolha do bairro (RF01) | Lista suspensa (`select`). | **6 botões de toque**; Madalena e Várzea mostram "só app". | Um toque em vez de abrir uma lista; quem vai para bairro sem corujão já sabe antes de consultar. | CA01 (lista de bairros) e TM01. |
+| M15 | Dia e horário (RF02) | Campos Dia e Horário. | Só **Horário**, com o botão **Agora**. | O dia saiu da regra (M7); o botão volta ao horário atual depois de um teste. | TM01 a TM07. |
+| M16 | Status do ponto | Frase na abertura da página. | Pílula **Aberto/Fechado** no topo, visível em todas as abas, e cartão azul na tela Consultar. | Saber na hora se o ponto está funcionando. | Conferido abrindo o site fora da janela (mostra "Fechado" e "Abre às 22h"). |
+| M17 | Rota luminosa na tela Mapa | Só aparecia depois de uma consulta. | Também fica na aba Mapa, abaixo do esquema. | Quem quer só saber o caminho não precisa consultar. | TM08. |
+| M18 | Tempo de espera na tela | Não existia. | "Faltam X minutos" ou "Saindo agora", e o quadro "Espera longa" acima de 30 min. | RF09. | TM01, TM02, TM03. |
+| M19 | Atualização dos arquivos | Arquivos chamados sem versão. | `?v=0.2` no fim dos arquivos `.js` e `.css`. | Nos nossos testes, o navegador guardou o `janela.js` antigo e mostrou "Inativo" às 23h45. A versão no endereço obriga o navegador a baixar o arquivo novo. | Depois da mudança, TM02 mostrou "Ativo" com o cache limpo e sem limpar. |
+
+O visual (cores âmbar dos postes, azul das placas de rua, fontes e símbolo) **foi mantido**. Mudou a organização, não a identidade.
 
 ## 5 Requisitos atualizados
 
@@ -73,26 +104,24 @@
 
 | ID | Comportamento esperado | Entrada e saída | Regras | Situação na v0.2 |
 |---|---|---|---|---|
-| RF01 | Exibir os bairros de destino disponíveis. | **Entrada:** abertura da consulta · **Saída:** lista dos 6 bairros | RN03 | Mantido |
-| RF02 | Definir o dia e o horário da consulta: usa o relógio do aparelho e permite ajustar. | **Entrada:** dia e horário · **Saída:** dia e horário usados | RN01 | Mantido |
-| RF03 | Exibir o status do Ponto Seguro. | **Entrada:** dia e horário · **Saída:** "Ativo" ou "Inativo" | RN01, RN02 | Mantido |
-| RF04 | Consultar o transporte por bairro de destino. | **Entrada:** bairro, dia e horário · **Saída:** linha, próximo horário e baia | RN03, RN04 | Mantido |
+| RF01 | Exibir os bairros de destino disponíveis. | **Entrada:** abertura da consulta · **Saída:** 6 botões de bairro | RN03 | Mantido (agora em botões) |
+| RF02 | Definir o horário da consulta: usa o relógio do aparelho e permite ajustar. | **Entrada:** horário · **Saída:** horário usado na consulta | RN01 | **Alterado:** o dia saiu |
+| RF03 | Exibir o status do Ponto Seguro. | **Entrada:** horário · **Saída:** "Ativo" ou "Inativo" | RN01, RN02 | Mantido |
+| RF04 | Consultar o transporte por bairro de destino. | **Entrada:** bairro e horário · **Saída:** linha, próximo horário e baia | RN03, RN04 | Mantido |
 | RF05 | Indicar a alternativa por app quando não houver corujão. | **Entrada:** bairro sem linha ou sem saída restante · **Saída:** embarque por app e local | RN05 | Mantido |
-| RF06 | Exibir o guia de rota luminosa até o ponto. | **Entrada:** consulta com o ponto ativo · **Saída:** passos até o ponto | RN06 | Mantido |
+| RF06 | Exibir o guia de rota luminosa até o ponto. | **Entrada:** consulta com o ponto ativo, ou aba Mapa · **Saída:** passos até o ponto | RN06 | Mantido |
 | RF07 | Avisar quando a consulta é feita sem destino ou com horário inválido. | **Entrada:** consulta incompleta · **Saída:** mensagem; nenhum horário | RN03 | Mantido |
 | RF08 | Modo orientador: registrar o tipo de transporte e mostrar a contagem. | **Entrada:** senha e tipo · **Saída:** registro ou acesso negado | RN07 | **Fora da v0.2** |
-| **RF09** | **Exibir o tempo de espera até o próximo corujão e sugerir o app quando a espera é longa.** | **Entrada:** consulta com corujão · **Saída:** "Faltam X minutos" e, acima de 30, a sugestão de app com o local | **RN08** | **Novo na v0.2** |
+| **RF09** | **Exibir o tempo de espera até o próximo corujão e sugerir o app quando a espera é longa.** | **Entrada:** consulta com corujão · **Saída:** "Faltam X minutos" e, acima de 30, a sugestão de app | **RN08** | **Novo** |
 
 ### Não funcionais
 
-Os RNF01 a RNF07 da entrega 1 continuam valendo e foram conferidos de novo na v0.2. O único com conteúdo ampliado é o RNF03.
-
 | ID | Condição exigida | Como conferir | Situação |
 |---|---|---|---|
-| RNF01 | Textos em português. | Ler os textos do fluxo, inclusive "Faltam X minutos" e "Espera longa". | Mantido |
-| RNF02 | Funciona no celular, sem rolagem horizontal. | Modo responsivo do navegador com 360–390 px. | Mantido; conferido com o quadro novo |
-| RNF03 | Status, linha, próximo horário, **tempo de espera** e baia (ou a alternativa por app) aparecem juntos, na mesma tela. | Fazer uma consulta e localizar tudo sem mudar de página. | **Atualizado** |
-| RNF04 | Horários no formato 24h (23h40, 00h20). | Conferir o resultado. | Mantido |
+| RNF01 | Textos em português. | Ler as quatro abas e os resultados. | Mantido |
+| RNF02 | Funciona no celular, sem rolagem horizontal. | Modo responsivo do navegador com 360–390 px. | Mantido; conferido nas 4 abas |
+| RNF03 | Status, linha, próximo horário, **tempo de espera** e baia (ou a alternativa por app) aparecem juntos, na mesma tela. | Fazer uma consulta e localizar tudo sem trocar de aba. | **Atualizado** |
+| RNF04 | Horários no formato 24h (23h40, 00h20, 01h00). | Conferir o resultado e a aba Saídas. | Mantido |
 | RNF05 | Aviso "dados simulados" no resultado. | Localizar o aviso. | Mantido |
 | RNF06 | Nenhum dado pessoal pedido ou guardado. | Verificar que não há campo de dado pessoal. | Mantido |
 | RNF07 | Acesso gratuito pelo link ou pelo `index.html`. | Abrir o link do GitHub Pages. | Mantido |
@@ -101,153 +130,210 @@ Os RNF01 a RNF07 da entrega 1 continuam valendo e foram conferidos de novo na v0
 
 | ID | Regra | Situação |
 |---|---|---|
-| RN01 | O ponto está **ativo** somente na sexta e no sábado, das **22h00 às 23h59**, incluindo 22h00. A partir de 00h00 está **inativo**. | Mantida |
+| **RN01** | **O ponto está ativo todos os dias, das 22h00 até 01h29, incluindo 22h00. Às 01h30 já está inativo. A janela atravessa a meia-noite: de 22h00 a 23h59 e de 00h00 a 01h29.** | **Alterada** (antes: só sexta e sábado, das 22h00 às 23h59) |
 | RN02 | Fora da janela, informa que o ponto está inativo e mostra as opções regulares, **sem** baia nem horário de corujão. | Mantida |
 | RN03 | A consulta só é feita para um bairro cadastrado e com horário válido. Sem destino ou com horário inválido, mostra uma mensagem e nenhum horário. | Mantida |
-| RN04 | O **próximo horário** é a primeira saída igual ou posterior ao horário da consulta. Saídas entre 00h00 e 00h59 vêm depois das 23h59. | Mantida |
+| RN04 | O **próximo horário** é a primeira saída igual ou posterior ao horário da consulta. Saídas **e consultas** entre 00h00 e 01h29 pertencem à mesma noite e vêm depois das 23h59. | **Ampliada:** a consulta de madrugada também conta como mesma noite |
 | RN05 | Sem corujão direto, ou sem mais saídas na noite, indica o embarque por app na área junto ao ponto. | Mantida |
 | RN06 | Com o ponto ativo, mostra a rota luminosa até o ponto. | Mantida |
 | RN07 | Registro de atendimento só depois da autenticação do orientador. | Fora da v0.2 |
-| **RN08** | **Tempo de espera = próximo horário − horário da consulta, em minutos, contando 00h20 como 24h20 (RN04). Se a espera for maior que 30 minutos, a solução mostra também a sugestão de app com o local de embarque. Com 30 minutos ou menos, não sugere. A linha, o horário e a baia continuam na tela nos dois casos.** | **Nova na v0.2** |
+| **RN08** | **Tempo de espera = próximo horário − horário da consulta, em minutos, contando 00h20 como 24h20. Se for maior que 30, mostra também a sugestão de app com o local. Com 30 ou menos, não sugere. A linha, o horário e a baia continuam na tela.** | **Nova** |
 
-**Relação entre requisito, regra e critério.** O RF09 pede a espera e a sugestão de app. A RN08 define o cálculo e o limite: "maior que 30", então 30 fica fora e 31 fica dentro. O CA02 testa 30 min (sem app) e o CA12 testa 31 min (com app). Se alguém trocar `>` por `>=` no código, o CA02 e o CA03 falham: fizemos essa troca de propósito numa cópia e os dois testes acusaram o erro (seção 9.3).
+### Base de transporte (DADOS SIMULADOS) na v0.2
+
+| Bairro | Linha | Saídas | Baia |
+|---|---|---|---|
+| Boa Viagem | CJ-01 | 22h20, 23h00, 23h40, 00h20, **01h00** | Baia 1 |
+| Casa Amarela | CJ-02 | 22h30, 23h30, 00h30, **01h20** | Baia 2 |
+| Afogados | CJ-03 | 22h15, 23h15, 00h15 | Baia 1 |
+| Olinda | CJ-04 | 22h40, 23h50 | Baia 3 |
+| Madalena | Sem corujão direto | — | Embarque por app |
+| Várzea | Sem corujão direto | — | Embarque por app |
+
+**Relação entre requisito, regra e critério.**
+- **Limite da espera:** o RF09 pede a espera, e a RN08 define o limite "maior que 30". Por isso o CA02 (30 min) não sugere app e o CA12 (31 min) sugere.
+- **Fim da janela:** a RN01 diz que o ponto fecha às 01h30. Por isso o CA15 (01h29) é ativo e o CA16 (01h30) é inativo.
+- **Madrugada:** a RN04 ampliada faz uma consulta às 00h40 procurar saídas depois de 00h40. Ela não volta para 22h20 (CA14).
 
 ## 7 Critérios de aceitação atualizados
 
-Os CA01 a CA10 vêm da entrega 1. Na v0.2, os casos com corujão (CA02 a CA05) ganharam a espera no resultado esperado. Os CA11, CA12 e EX02 são novos.
+Os CA01 a CA10 vêm da entrega 1. Na v0.2, CA02 a CA05 ganharam a espera, o CA08 mudou de entrada e o dia saiu de todos os casos.
 
 | ID | Dado | Quando | Então | RF e RN |
 |---|---|---|---|---|
-| CA01 | A consulta aberta. | O usuário abre a lista de destinos. | Lista os 6 bairros. | RF01 · RN03 |
-| CA02 | Sexta, 23h10. | Consulta Boa Viagem. | Ativo; CJ-01; **23h40**; Baia 1; **faltam 30 minutos, sem sugestão de app** (limite); rota. | RF02–RF04, RF06, RF09 · RN01, RN04, RN06, RN08 |
-| CA03 | Sexta, 22h00. | Consulta Casa Amarela. | Ativo; CJ-02; **22h30**; Baia 2; faltam 30 minutos, sem app. | RF03, RF04, RF09 · RN01, RN04, RN08 |
-| CA04 | Sábado, 23h00. | Consulta Boa Viagem. | Próximo horário **23h00**; espera 0 ("Saindo agora"); Baia 1. | RF04, RF09 · RN04, RN08 |
-| CA05 | Sábado, 23h45. | Consulta Boa Viagem. | Próximo horário **00h20**; **faltam 35 minutos e sugere app**; Baia 1. | RF04, RF09 · RN04, RN08 |
-| CA06 | Sexta, 23h00. | Consulta Madalena. | Ativo; sem corujão direto; embarque por app; rota. | RF05, RF06 · RN05, RN06 |
-| CA07 | Sábado, 23h55. | Consulta Olinda. | Sem mais saídas da CJ-04 (última 23h50); embarque por app. | RF05 · RN04, RN05 |
-| CA08 | Quinta, 23h00. | Consulta Boa Viagem. | Inativo; opções regulares; sem baia nem horário. | RF03 · RN01, RN02 |
-| CA09 | Sexta, 21h59. | Consulta Boa Viagem. | Inativo, como no CA08. | RF03 · RN01, RN02 |
-| CA10 | Sexta, 23h00. | Consulta sem bairro. | "Escolha um bairro de destino." e nenhum horário. | RF07 · RN03 |
-| EX01 | Sexta. | Consulta Boa Viagem às 25:00. | "Informe um horário válido, por exemplo 23:10." | RF07 · RN03 |
-| **CA11** | **Sábado, 23h01.** | **Consulta Boa Viagem.** | **Próximo 23h40; faltam 39 minutos; sugere app com o local; linha e baia continuam na tela.** | **RF09 · RN04, RN08** |
-| **CA12** | **Sexta, 23h09.** | **Consulta Boa Viagem.** | **Próximo 23h40; faltam 31 minutos; sugere app** (um minuto acima do limite). | **RF09 · RN08** |
-| **EX02** | **Sexta.** | **Consulta Boa Viagem com o horário em branco.** | **"Informe um horário válido, por exemplo 23:10." e nenhum horário.** | **RF07 · RN03** |
+| CA01 | A consulta aberta. | O usuário vê os bairros. | Mostra os 6 bairros. | RF01 · RN03 |
+| CA02 | 23h10. | Consulta Boa Viagem. | Ativo; CJ-01; **23h40**; Baia 1; **faltam 30 minutos, sem sugestão de app**; rota. | RF02–RF04, RF06, RF09 · RN01, RN04, RN06, RN08 |
+| CA03 | **22h00** (início da janela). | Consulta Casa Amarela. | Ativo; CJ-02; **22h30**; Baia 2; faltam 30 minutos, sem app. | RF03, RF04, RF09 · RN01, RN04, RN08 |
+| CA04 | 23h00. | Consulta Boa Viagem. | Próximo **23h00**; "Saindo agora"; Baia 1. | RF04, RF09 · RN04, RN08 |
+| CA05 | 23h45. | Consulta Boa Viagem. | Próximo **00h20**; **faltam 35 minutos e sugere app**; Baia 1. | RF04, RF09 · RN04, RN08 |
+| CA06 | 23h00. | Consulta Madalena. | Ativo; sem corujão direto; embarque por app; rota. | RF05, RF06 · RN05, RN06 |
+| CA07 | 23h55. | Consulta Olinda. | Sem mais saídas da CJ-04 (última 23h50); embarque por app. | RF05 · RN04, RN05 |
+| **CA08** | **15h00 (fora da janela).** | Consulta Boa Viagem. | Inativo; opções regulares; sem baia nem horário. | RF03 · RN01, RN02 |
+| CA09 | **21h59** (um minuto antes). | Consulta Boa Viagem. | Inativo, como no CA08. | RF03 · RN01, RN02 |
+| CA10 | 23h00. | Consulta sem bairro. | "Escolha um bairro de destino." e nenhum horário. | RF07 · RN03 |
+| EX01 | — | Consulta Boa Viagem às 25:00. | "Informe um horário válido, por exemplo 23:10." | RF07 · RN03 |
+| **CA11** | 23h01. | Consulta Boa Viagem. | Próximo 23h40; faltam 39 minutos; sugere app. | RF09 · RN08 |
+| **CA12** | 23h09. | Consulta Boa Viagem. | Próximo 23h40; faltam 31 minutos; sugere app (um minuto acima do limite). | RF09 · RN08 |
+| **EX02** | — | Consulta Boa Viagem com o horário em branco. | "Informe um horário válido, por exemplo 23:10." | RF07 · RN03 |
+| **CA13** | **00h00** (meia-noite). | Consulta Afogados. | **Ativo** (na v0.1 era inativo); próximo 00h15; faltam 15 minutos. | RF03, RF04 · RN01, RN04 |
+| **CA14** | **00h40** (madrugada). | Consulta Boa Viagem. | Próximo **01h00**, não 22h20; faltam 20 minutos. | RF04, RF09 · RN04, RN08 |
+| **CA15** | **01h29** (último minuto). | Consulta Casa Amarela. | Ativo; a última saída (01h20) já passou → embarque por app. | RF05 · RN01, RN05 |
+| **CA16** | **01h30** (fim da janela). | Consulta Casa Amarela. | **Inativo**; opções regulares. | RF03 · RN01, RN02 |
 
-**Conferência à mão dos casos de espera** (saídas da CJ-01: 22h20, 23h00, 23h40, 00h20):
-- CA02: 23h40 − 23h10 = **30** → não é maior que 30 → sem app.
-- CA12: 23h40 − 23h09 = **31** → maior que 30 → sugere app.
-- CA11: 23h40 − 23h01 = **39** → sugere app.
-- CA05: 00h20 vale 24h20; 24h20 − 23h45 = **35** → sugere app.
-- CA04: 23h00 − 23h00 = **0** → "Saindo agora", sem app.
+**Conferência à mão:**
+- **Espera** (saídas da CJ-01: 22h20, 23h00, 23h40, 00h20, 01h00):
+  - CA02: 23h40 − 23h10 = **30**, sem app.
+  - CA12: 23h40 − 23h09 = **31**, com app.
+  - CA11: 23h40 − 23h01 = **39**, com app.
+  - CA05: 24h20 − 23h45 = **35**, com app.
+  - CA04: 23h00 − 23h00 = **0**, "Saindo agora".
+- **Madrugada:**
+  - CA14: 00h40 vale 24h40; a primeira saída igual ou depois disso é 01h00 (25h00), então a espera é **20**.
+  - CA13: 00h00 vale 24h00; a primeira saída da CJ-03 igual ou depois disso é 00h15 (24h15), então a espera é **15**.
+- **Limites da janela:**
+  - 21h59 (1319 min): não é ≥ 1320 nem < 90, então **inativo**.
+  - 22h00 (1320 min): ≥ 1320, então **ativo**.
+  - 01h29 (89 min): < 90, então **ativo**.
+  - 01h30 (90 min): não é < 90, então **inativo**.
 
 ## 8 Lógica: entrada → regra → saída
 
-A função `consultar(bairro, dia, horario)`, em `consulta.js`, aplica as regras nesta ordem. O passo 6 é novo.
+A função `consultar(bairro, horario)`, em `consulta.js`, aplica as regras nesta ordem:
 
 | Passo | Pergunta | Regra | Arquivo | Se sim → saída |
 |---|---|---|---|---|
 | 1 | Falta o bairro, ou o horário é inválido ou está em branco? | RN03 | `consulta.js`, `horarios.js` | Mensagem de erro |
-| 2 | Está fora da janela de sexta e sábado, 22h00 às 23h59? | RN01, RN02 | `janela.js` | "Inativo" e opções regulares |
+| 2 | O horário está fora da janela, que vai das 22h00 até 01h29? | RN01, RN02 | `janela.js` | "Inativo" e opções regulares |
 | 3 | O bairro não tem corujão direto? | RN05 | `consulta.js` | Aplicativo e rota |
-| 4 | Não há mais saídas na noite? | RN04, RN05 | `horarios.js` | Aplicativo e rota |
+| 4 | Não há mais saídas na noite? (consulta de madrugada conta +24h) | RN04, RN05 | `horarios.js` | Aplicativo e rota |
 | 5 | Caso contrário, qual é a próxima saída? | RN04 | `horarios.js` | Linha, próximo horário e baia |
-| **6** | **A espera até essa saída é maior que 30 minutos?** | **RN08** | **`horarios.js`, `dados.js`, `consulta.js`** | **Mostra também a sugestão de app. Em todos os casos, mostra a espera.** |
+| 6 | A espera até essa saída é maior que 30 minutos? | RN08 | `horarios.js`, `dados.js`, `consulta.js` | Mostra também a sugestão de app. Em todos os casos, mostra a espera. |
 
-**Trecho novo em `consulta.js`:**
+**Trechos principais:**
 ```js
-const espera = minutosDeEspera(proxima, minutos);   // horarios.js
-const sugerirApp = espera > LIMITE_DE_ESPERA;       // dados.js: 30
-// no resultado: espera e sugestaoApp (AREA_APP ou null)
+// janela.js — RN01 (v0.2)
+function pontoAtivo(minutos) {
+  return minutos >= INICIO_DA_JANELA || minutos < FIM_DA_JANELA; // 1320 e 90
+}
+
+// horarios.js — consulta de madrugada pertence à noite anterior
+function minutosDaNoite(minutos) {
+  return minutos < 12 * 60 ? minutos + 24 * 60 : minutos;
+}
+
+// consulta.js — RN08
+const espera = minutosDeEspera(proxima, minutos);
+const sugerirApp = espera > LIMITE_DE_ESPERA; // 30
 ```
 
 ## 9 Casos de teste
 
 ### 9.1 Testes automáticos
 
-**Como executar:** abrir `testes.html` (link na seção 1). Cada linha roda `consultar()` com uma entrada fixa e compara o esperado com o observado. Para conferir o mesmo resultado na tela, fazer a consulta em `index.html` com a mesma entrada.
+**Como executar:** abrir `testes.html` (link na seção 1). Cada linha roda `consultar()` com uma entrada fixa e compara o esperado com o observado. Para ver o mesmo resultado na tela, fazer a consulta na aba Consultar com o mesmo bairro e horário.
 
-Execução registrada em **30/11/2026**, no navegador (Chromium) e no Node.js, com o código da v0.2: **14 de 14 passaram**.
+Execução registrada em **30/11/2026**, no navegador (Chromium) e no Node.js, com o código final da v0.2: **18 de 18 passaram**.
 
-| ID | Passos (bairro · dia · horário → Consultar) | Resultado esperado | Resultado observado | Situação |
+| ID | Passos (bairro · horário → Ver minha volta) | Resultado esperado | Resultado observado | Situação |
 |---|---|---|---|---|
-| CA01 | Abrir a lista de destinos | Boa Viagem, Casa Amarela, Afogados, Olinda, Madalena, Várzea | Boa Viagem, Casa Amarela, Afogados, Olinda, Madalena, Várzea | ✅ Passou |
-| CA02 | Boa Viagem · sexta · 23:10 | Ativo · CJ-01 · 23h40 · Baia 1 · espera 30 min · com rota | Ativo · CJ-01 · 23h40 · Baia 1 · espera 30 min · com rota | ✅ Passou |
-| CA03 | Casa Amarela · sexta · 22:00 | Ativo · CJ-02 · 22h30 · Baia 2 · espera 30 min · com rota | Ativo · CJ-02 · 22h30 · Baia 2 · espera 30 min · com rota | ✅ Passou |
-| CA04 | Boa Viagem · sábado · 23:00 | Ativo · CJ-01 · 23h00 · Baia 1 · espera 0 min · com rota | Ativo · CJ-01 · 23h00 · Baia 1 · espera 0 min · com rota | ✅ Passou |
-| CA05 | Boa Viagem · sábado · 23:45 | Ativo · CJ-01 · 00h20 · Baia 1 · espera 35 min · sugere app · com rota | Ativo · CJ-01 · 00h20 · Baia 1 · espera 35 min · sugere app · com rota | ✅ Passou |
-| CA06 | Madalena · sexta · 23:00 | Ativo · aplicativo · com rota | Ativo · aplicativo · com rota | ✅ Passou |
-| CA07 | Olinda · sábado · 23:55 | Ativo · aplicativo · com rota | Ativo · aplicativo · com rota | ✅ Passou |
-| CA08 | Boa Viagem · quinta · 23:00 | Inativo · opções regulares | Inativo · opções regulares | ✅ Passou |
-| CA09 | Boa Viagem · sexta · 21:59 | Inativo · opções regulares | Inativo · opções regulares | ✅ Passou |
-| CA10 | (sem bairro) · sexta · 23:00 | Erro: Escolha um bairro de destino. | Erro: Escolha um bairro de destino. | ✅ Passou |
-| EX01 | Boa Viagem · sexta · 25:00 | Erro: Informe um horário válido, por exemplo 23:10. | Erro: Informe um horário válido, por exemplo 23:10. | ✅ Passou |
-| **CA11** | Boa Viagem · sábado · 23:01 | Ativo · CJ-01 · 23h40 · Baia 1 · espera 39 min · sugere app · com rota | Ativo · CJ-01 · 23h40 · Baia 1 · espera 39 min · sugere app · com rota | ✅ Passou |
-| **CA12** | Boa Viagem · sexta · 23:09 | Ativo · CJ-01 · 23h40 · Baia 1 · espera 31 min · sugere app · com rota | Ativo · CJ-01 · 23h40 · Baia 1 · espera 31 min · sugere app · com rota | ✅ Passou |
-| **EX02** | Boa Viagem · sexta · (horário em branco) | Erro: Informe um horário válido, por exemplo 23:10. | Erro: Informe um horário válido, por exemplo 23:10. | ✅ Passou |
+| CA01 | Abrir a aba Consultar | Boa Viagem, Casa Amarela, Afogados, Olinda, Madalena, Várzea | Boa Viagem, Casa Amarela, Afogados, Olinda, Madalena, Várzea | ✅ Passou |
+| CA02 | Boa Viagem · 23:10 | Ativo · CJ-01 · 23h40 · Baia 1 · espera 30 min · com rota | Ativo · CJ-01 · 23h40 · Baia 1 · espera 30 min · com rota | ✅ Passou |
+| CA03 | Casa Amarela · 22:00 | Ativo · CJ-02 · 22h30 · Baia 2 · espera 30 min · com rota | Ativo · CJ-02 · 22h30 · Baia 2 · espera 30 min · com rota | ✅ Passou |
+| CA04 | Boa Viagem · 23:00 | Ativo · CJ-01 · 23h00 · Baia 1 · espera 0 min · com rota | Ativo · CJ-01 · 23h00 · Baia 1 · espera 0 min · com rota | ✅ Passou |
+| CA05 | Boa Viagem · 23:45 | Ativo · CJ-01 · 00h20 · Baia 1 · espera 35 min · sugere app · com rota | Ativo · CJ-01 · 00h20 · Baia 1 · espera 35 min · sugere app · com rota | ✅ Passou |
+| CA06 | Madalena · 23:00 | Ativo · aplicativo · com rota | Ativo · aplicativo · com rota | ✅ Passou |
+| CA07 | Olinda · 23:55 | Ativo · aplicativo · com rota | Ativo · aplicativo · com rota | ✅ Passou |
+| CA08 | Boa Viagem · 15:00 | Inativo · opções regulares | Inativo · opções regulares | ✅ Passou |
+| CA09 | Boa Viagem · 21:59 | Inativo · opções regulares | Inativo · opções regulares | ✅ Passou |
+| CA10 | (sem bairro) · 23:00 | Erro: Escolha um bairro de destino. | Erro: Escolha um bairro de destino. | ✅ Passou |
+| EX01 | Boa Viagem · 25:00 | Erro: Informe um horário válido, por exemplo 23:10. | Erro: Informe um horário válido, por exemplo 23:10. | ✅ Passou |
+| CA11 | Boa Viagem · 23:01 | Ativo · CJ-01 · 23h40 · Baia 1 · espera 39 min · sugere app · com rota | Ativo · CJ-01 · 23h40 · Baia 1 · espera 39 min · sugere app · com rota | ✅ Passou |
+| CA12 | Boa Viagem · 23:09 | Ativo · CJ-01 · 23h40 · Baia 1 · espera 31 min · sugere app · com rota | Ativo · CJ-01 · 23h40 · Baia 1 · espera 31 min · sugere app · com rota | ✅ Passou |
+| EX02 | Boa Viagem · (horário em branco) | Erro: Informe um horário válido, por exemplo 23:10. | Erro: Informe um horário válido, por exemplo 23:10. | ✅ Passou |
+| CA13 | Afogados · 00:00 | Ativo · CJ-03 · 00h15 · Baia 1 · espera 15 min · com rota | Ativo · CJ-03 · 00h15 · Baia 1 · espera 15 min · com rota | ✅ Passou |
+| CA14 | Boa Viagem · 00:40 | Ativo · CJ-01 · 01h00 · Baia 1 · espera 20 min · com rota | Ativo · CJ-01 · 01h00 · Baia 1 · espera 20 min · com rota | ✅ Passou |
+| CA15 | Casa Amarela · 01:29 | Ativo · aplicativo · com rota | Ativo · aplicativo · com rota | ✅ Passou |
+| CA16 | Casa Amarela · 01:30 | Inativo · opções regulares | Inativo · opções regulares | ✅ Passou |
 
-**Placar:** 14 de 14 testes passaram (v0.1: 11 de 11).
+**Placar:** 18 de 18 testes passaram (v0.1: 11 de 11).
 
 ### 9.2 Testes manuais na tela (para a apresentação)
 
-Qualquer integrante consegue fazer sozinho, pelo link da aplicação, na seção **"Consulte sua volta"**.
+Qualquer integrante consegue fazer sozinha pelo link da aplicação. Em todos: na aba **Consultar**, tocar no bairro, digitar o horário e tocar em **Ver minha volta**.
 
 | ID | Passos | Resultado esperado | Resultado observado (30/11) | Situação |
 |---|---|---|---|---|
-| TM01 | 1. Bairro: **Boa Viagem**. 2. Dia: **Sexta-feira**. 3. Horário: **23:10**. 4. Tocar em **Consultar**. | "Ponto Seguro: Ativo", próximo ônibus **23h40**, "**Faltam 30 minutos**", CJ-01, Baia 1, rota luminosa. **Sem** o quadro "Espera longa". | Como esperado. | ✅ Passou |
-| TM02 | 1. Boa Viagem. 2. **Sábado**. 3. **23:45**. 4. Consultar. | Próximo ônibus **00h20**, "**Faltam 35 minutos**", Baia 1 e o quadro **"Espera longa: mais de 30 minutos"** com o local do app. Sem rolagem horizontal no celular. | Como esperado, em 390 px de largura e sem rolagem horizontal. | ✅ Passou |
-| TM03 | 1. Boa Viagem. 2. Sábado. 3. **23:00**. 4. Consultar. | Próximo ônibus **23h00**, "**Saindo agora**", sem quadro de app. | Como esperado. | ✅ Passou |
-| TM04 | 1. Boa Viagem. 2. **Quinta-feira**. 3. 23:00. 4. Consultar. | "Ponto Seguro: Inativo" e opções regulares, sem horário, baia nem espera. | Como esperado. | ✅ Passou |
-| TM05 | 1. Deixar o bairro em "Escolha o bairro". 2. Sexta-feira, 23:00. 3. Consultar. | Mensagem "Escolha um bairro de destino." e nenhum horário. | Como esperado. | ✅ Passou |
+| TM01 | **Boa Viagem**, **23:10**. | "Ponto Seguro: Ativo", próximo ônibus **23h40**, "**Faltam 30 minutos**", CJ-01, Baia 1, rota. **Sem** o quadro "Espera longa". | Como esperado. | ✅ Passou |
+| TM02 | **Boa Viagem**, **23:45**. | **00h20**, "**Faltam 35 minutos**", Baia 1 e o quadro **"Espera longa: mais de 30 minutos"**. Sem rolagem horizontal. | Como esperado, em 390 px. | ✅ Passou |
+| TM03 | **Boa Viagem**, **23:00**. | **23h00**, "**Saindo agora**", sem quadro de app. | Como esperado. | ✅ Passou |
+| TM04 | **Boa Viagem**, **15:00**. | "Ponto Seguro: Inativo", "funciona todos os dias, das 22h até 01h30" e opções regulares. | Como esperado. | ✅ Passou |
+| TM05 | Nenhum bairro, **23:00**. | "Escolha um bairro de destino." e nenhum horário. | Como esperado. | ✅ Passou |
+| TM06 | **Boa Viagem**, **00:40**. | Ativo, **01h00**, "**Faltam 20 minutos**". | Como esperado. | ✅ Passou |
+| TM07 | **Casa Amarela**, **01:30**. | "Ponto Seguro: Inativo". | Como esperado. | ✅ Passou |
+| TM08 | Tocar nas abas **Saídas**, **Mapa** e **Sobre** e voltar para **Consultar**. | Cada aba mostra só a sua tela e fica destacada em âmbar. O Mapa mostra o esquema e a rota luminosa. | Como esperado, sem erros no console. | ✅ Passou |
 
 ### 9.3 Como confirmamos que os testes pegam erro
 
-Para garantir que os testes do limite não passam por acaso, trocamos de propósito, numa **cópia** do código, `espera > LIMITE_DE_ESPERA` por `espera >= LIMITE_DE_ESPERA`. Resultado: **12 de 14**, com **CA02 e CA03 falhando** (espera de 30 min passou a sugerir app). Depois voltamos ao código correto, e o placar voltou para 14 de 14. O repositório não foi alterado nesse teste.
+Fizemos três trocas de propósito numa **cópia** do código, sem mexer no repositório:
+
+| Troca proposital | Placar | Testes que falharam | O que isso prova |
+|---|---|---|---|
+| `espera > LIMITE_DE_ESPERA` → `>=` | 16 de 18* | CA02 e CA03 | O limite de 30 min está testado. |
+| `minutos < FIM_DA_JANELA` → `<=` | 17 de 18 | CA16 | O fechamento às 01h30 está testado. |
+| Tirar `minutosDaNoite()` de `proximaSaida()` | 15 de 18 | CA13, CA14 e CA15 (mostravam 22h15, 22h20 e 22h30, com espera negativa) | A consulta de madrugada está testada. |
+
+\* A primeira troca foi feita quando havia 14 testes (12 de 14); com 18 testes, as mesmas duas falhas dão 16 de 18.
+
+Depois de cada troca, o código voltou ao correto e o placar voltou para 18 de 18.
 
 ## 10 Organização do código e responsáveis na v0.2
 
-Guilherme e João Pedro não participaram das entregas. As tarefas da v0.2 foram divididas entre as três integrantes.
+Guilherme e João Pedro não participaram das entregas. As tarefas da v0.2 foram divididas entre as três integrantes; cada uma ficou com uma parte das regras e uma parte da interface.
 
-| Tarefa | Arquivo | O que mudou na v0.2 | Regras | Responsável |
+| Tarefa | Arquivo | O que mudou | Regras | Responsável |
 |---|---|---|---|---|
-| T12 | `horarios.js` | Função `minutosDeEspera()` | RN04, RN08 | Maria Luísa |
-| T13 | `testes.js`, `testes.html` | Esperado dos CA02–CA05 atualizado; CA11, CA12 e EX02 novos | Todas | Maria Luísa |
-| T14 | `dados.js` | Constante `LIMITE_DE_ESPERA = 30` | RN08 | Ana Luísa |
-| T15 | `consulta.js` | Passo 6: espera e `sugestaoApp` no resultado | RN05, RN08 | Ana Luísa |
-| T16 | `app.js`, `estilo.css`, `index.html` | "Faltam X minutos", quadro "Espera longa" e textos da página | RF09, RNF01–RNF03 | Eduarda |
-| T17 | `ENTREGA_3_V02.md`, `README.md`, tag `v0.2` | Documentação final, histórico e versão | — | Eduarda (revisão de todas) |
-
-Arquivos sem mudança na v0.2: `janela.js` (RN01) e as imagens da pasta `logo/`.
+| T12 | `horarios.js` | `minutosDeEspera()` (RN08) e `minutosDaNoite()` (consulta de madrugada) | RN04, RN08 | Maria Luísa |
+| T13 | `testes.js`, `testes.html` | CA02–CA05 e CA08 atualizados; CA11 a CA16 e EX02 novos; casos sem o dia | Todas | Maria Luísa |
+| T14 | `dados.js` | `LIMITE_DE_ESPERA = 30` (1ª parte) · saídas 01h00 e 01h20 (2ª parte) | RN01, RN08 | Ana Luísa (limite) · Eduarda (saídas) |
+| T15 | `consulta.js` | Espera e sugestão de app (1ª parte) · consulta sem o dia (2ª parte) | RN05, RN08 | Ana Luísa |
+| T16 | `janela.js` | RN01 nova: todos os dias, 22h00 até 01h30 | RN01 | Ana Luísa |
+| T17 | `index.html` | Estrutura de aplicativo: 4 telas, abas, botões de bairro e botão Agora | RF01, RF02, RNF01–RNF03 | Maria Luísa (2ª parte) · Eduarda (1ª parte) |
+| T18 | `app.js` | Abas, botões de bairro, botão Agora, status no topo e rota na aba Mapa | RF01–RF06, RF09 | Ana Luísa (2ª parte) · Eduarda (1ª parte) |
+| T19 | `estilo.css` | Visual de aplicativo mantendo a identidade | RNF02, RNF03 | Eduarda |
+| T20 | `ENTREGA_3_V02.md`, `README.md`, tag `v0.2` | Documentação final, histórico e versão | — | Eduarda (revisão de todas) |
 
 ## 11 Registro individual de contribuição técnica
 
-Cada integrante cola aqui o link do próprio commit da v0.2 e envia o mesmo link no Classroom.
-
-| Integrante | Contribuição técnica na v0.2 | Requisitos e regras | Como testou ou conferiu | Commit |
+| Integrante | Contribuição técnica na v0.2 | Requisitos e regras | Como testou ou conferiu | Commits |
 |---|---|---|---|---|
-| Ana Luísa Raposo<br>@almar-sys | Alterou `dados.js` (limite de 30 min) e `consulta.js` (cálculo da espera e sugestão de app no resultado). | RF09 · RN05, RN08 | Conferiu à mão as esperas dos CA02 (30), CA12 (31) e CA11 (39) e testou no site o TM01 e o TM02. | [7b2b0eb](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/7b2b0eb) |
-| Eduarda Stalliviere<br>@eduardalagiewk4 | Alterou a tela (`app.js`, `estilo.css`, `index.html`) para mostrar a espera e o quadro "Espera longa"; escreveu esta documentação e o README; criou a tag `v0.2`. | RF09 · RN08 · RNF01–RNF03 | Testou no celular o TM02 (sem rolagem horizontal) e o TM03 ("Saindo agora"); conferiu `testes.html` com 14 de 14. | [9acd314](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/9acd314) |
-| Maria Luísa Barros<br>@marialuisaram0s | Alterou `horarios.js` (função `minutosDeEspera()`) e os testes (`testes.js`, `testes.html`): CA02–CA05 atualizados e CA11, CA12 e EX02 novos. | RF07, RF09 · RN03, RN04, RN08 | Rodou `testes.html` (14 de 14) e conferiu o CA05: 00h20 conta como 24h20, então a espera é 35 min, não negativa. | [dfe36da](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/dfe36da) |
+| Ana Luísa Raposo<br>@almar-sys | **1ª parte:** `dados.js` (limite de 30 min) e `consulta.js` (espera e sugestão de app). **2ª parte:** `janela.js` (RN01 nova, todos os dias, 22h00 até 01h30), `consulta.js` (consulta sem o dia) e `app.js` (abas, botões de bairro, botão Agora). | RF01, RF02, RF09 · RN01, RN05, RN08 | Conferiu à mão os limites da janela (21h59, 22h00, 01h29, 01h30) e testou no site o TM02, o TM07 e o TM08 (troca de abas). | [7b2b0eb](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/7b2b0eb) · *(2ª parte: colar os links)* |
+| Eduarda Stalliviere<br>@eduardalagiewk4 | **1ª parte:** tela da espera e quadro "Espera longa". **2ª parte:** saídas de madrugada em `dados.js`, visual de aplicativo em `estilo.css`, esta documentação, o README e a tag `v0.2`. | RF09 · RN01, RN08 · RNF01–RNF03 | Testou no celular o TM02 (sem rolagem horizontal), o TM03 e o TM06 (00h40 → 01h00) e conferiu `testes.html` com 18 de 18. | [9acd314](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/9acd314) · *(2ª parte: colar os links)* |
+| Maria Luísa Barros<br>@marialuisaram0s | **1ª parte:** `minutosDeEspera()` e testes CA11, CA12 e EX02. **2ª parte:** `minutosDaNoite()` em `horarios.js`, testes CA13 a CA16 e casos sem o dia, e a estrutura de aplicativo em `index.html`. | RF01, RF07, RF09 · RN03, RN04, RN08 | Rodou `testes.html` (18 de 18), conferiu à mão o CA14 (00h40 = 24h40 → 01h00, 20 min) e testou no site o TM01 e o TM05. | [dfe36da](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/commit/dfe36da) · *(2ª parte: colar os links)* |
 
 ## 12 Registro de uso de IA
 
-O código da v0.2 foi feito com o apoio do Claude, a partir da proposta da seção 9 da entrega da v0.1 (RN08).
+O código da v0.2 foi feito com o apoio do Claude, a partir da proposta da seção 9 da entrega da v0.1 (RN08) e do pedido da equipe de mudar o horário do ponto e deixar o site com cara de aplicativo.
 
-- **O que a equipe aceitou:** a regra ficar num passo só de `consultar()`, o limite numa constante em `dados.js` e a reutilização de `saidaParaMinutosDaNoite()` para a espera passar da meia-noite.
+- **O que a equipe aceitou:**
+  - cada regra num lugar só: janela em `janela.js`, limite em `dados.js` e cálculo em `horarios.js`;
+  - a função `minutosDaNoite()`, que trata a consulta de madrugada do mesmo jeito que as saídas;
+  - as 4 abas, mantendo as cores, as fontes e o símbolo do projeto.
 - **O que a equipe revisou e conferiu:**
-  - o limite é "**maior que** 30", como escrito na proposta da v0.1. Por isso o CA02 (30 min) **não** sugere app; conferimos o operador `>` no código;
-  - a espera do CA05 foi recalculada à mão (00h20 → 24h20 − 23h45 = 35 min);
-  - o **CA05 mudou de comportamento** (passou a sugerir app). Conferimos que isso é consequência da RN08, e não um erro, e registramos a mudança no quadro da seção 4;
-  - a sugestão de app aparece **junto** da linha, do horário e da baia, sem tirar essas informações da tela (RNF03).
-- **Texto da espera zero:** quando a consulta é no horário exato da saída (CA04), a tela mostra "Saindo agora" em vez de "Faltam 0 minutos". Conferimos isso no teste manual TM03.
-- **Como testamos:** `testes.html` (14 de 14), os testes manuais TM01 a TM05 no celular e a troca proposital de `>` por `>=` numa cópia, que fez CA02 e CA03 falharem (seção 9.3).
+  - o limite da espera é "**maior que** 30" (`>`), então o CA02 (30 min) não sugere app;
+  - o fechamento às 01h30 usa "**menor que** 90" (`<`), então 01h30 é inativo, do mesmo jeito que 00h00 era inativo na v0.1;
+  - a mudança do **CA05** (passou a sugerir app) e a do **CA08** (quinta às 23h agora é ativo) são consequências das regras novas, e não erros. As duas estão no quadro da seção 4;
+  - as saídas de madrugada (01h00 e 01h20) são **simuladas**, como as outras, e continuam com o aviso;
+  - o código continua em HTML, CSS e JavaScript simples, sem biblioteca, para todas conseguirem explicar.
+- **Problema encontrado no teste:** ao testar a tela, o navegador usou o `janela.js` antigo guardado em cache e mostrou "Inativo" às 23h45. A correção foi o `?v=0.2` nos arquivos (M19).
+- **Como testamos:** `testes.html` (18 de 18), os testes manuais TM01 a TM08 em 390 px e as três trocas propositais da seção 9.3.
 
 ## 13 Checklist antes de enviar (30/11, até 23h59)
 
-- [x] Os commits de cada integrante estão no repositório e os links foram colados na seção 11.
-- [x] A tag `v0.2` foi criada no GitHub.
-- [ ] O site publicado mostra "Faltam X minutos" (fazer o TM01 pelo link).
-- [ ] `testes.html` publicado mostra **14 de 14**.
+- [ ] Os commits da 2ª parte estão no repositório e os links foram colados na seção 11.
+- [ ] A tag `v0.2` aponta para o commit final.
+- [ ] O site publicado abre na aba Consultar, com os bairros em botões (fazer o TM01 pelo link).
+- [ ] `testes.html` publicado mostra **18 de 18**.
 - [ ] O repositório é público, ou o professor tem acesso de leitura.
 - [ ] Os slides da apresentação estão com link de visualização aberto.
-- [ ] Cada integrante enviou no Classroom: este documento, o link do próprio commit, a descrição do que fez, o que revisou na IA e os links do repositório, da aplicação e dos slides.
-- [ ] Todas sabem fazer sozinhas os testes TM01 a TM05 e abrir `testes.html`.
+- [ ] Cada integrante enviou no Classroom: este documento, os links dos próprios commits, a descrição do que fez, o que revisou na IA e os links do repositório, da aplicação e dos slides.
+- [ ] Todas sabem fazer sozinhas os testes TM01 a TM08 e abrir `testes.html`.
