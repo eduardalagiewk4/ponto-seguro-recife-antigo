@@ -6,7 +6,7 @@
 // resultado OBSERVADO (o que a função consultar() devolve agora).
 // Se forem iguais, o teste passa.
 //
-// v0.2: nos resultados com corujão, o esperado passou a incluir a
+// v0.2: nos resultados com Bacurau, o esperado passou a incluir a
 // espera em minutos e, quando ela passa de 30, "sugere app" (RN08).
 //
 // v0.2 (RN01 nova): o ponto funciona todos os dias, das 22h00 até
@@ -22,7 +22,7 @@ const CASOS = [
     esperado: "Ativo · CJ-01 · 23h00 · Baia 1 · espera 0 min · com rota" },
   { id: "CA05", descricao: "Saída depois da meia-noite", bairro: "Boa Viagem", horario: "23:45",
     esperado: "Ativo · CJ-01 · 00h20 · Baia 1 · espera 35 min · sugere app · com rota" },
-  { id: "CA06", descricao: "Bairro sem corujão direto", bairro: "Madalena", horario: "23:00",
+  { id: "CA06", descricao: "Bairro sem Bacurau direto", bairro: "Madalena", horario: "23:00",
     esperado: "Ativo · aplicativo · com rota" },
   { id: "CA07", descricao: "Sem mais saídas na noite", bairro: "Olinda", horario: "23:55",
     esperado: "Ativo · aplicativo · com rota" },

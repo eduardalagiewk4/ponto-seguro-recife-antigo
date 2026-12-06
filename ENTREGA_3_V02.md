@@ -46,6 +46,7 @@ Para verificar, atualizamos os testes que já existiam e criamos 7 casos novos: 
 | v0.1 | 23/11/2026 | Primeira versão: consulta por bairro, janela do ponto (sexta e sábado, 22h às 00h), próximo horário, app, rota luminosa e 11 testes. | Tag [`v0.1`](https://github.com/eduardalagiewk4/ponto-seguro-recife-antigo/tree/v0.1) · [ENTREGA_2_V01.md](ENTREGA_2_V01.md) |
 | v0.2, 1ª parte | 30/11/2026 | RN08: tempo de espera e sugestão de app acima de 30 min. 14 testes. | Commits `dfe36da`, `7b2b0eb`, `9acd314` |
 | **v0.2, 2ª parte** | **30/11/2026** | **RN01 nova (todos os dias, 22h00 até 01h30), saídas da madrugada, consulta sem o dia e interface de aplicativo. 18 testes.** | **Tag `v0.2` · este documento** |
+| v0.2, ajuste | 06/12/2026 | Nome das linhas noturnas: "corujão" passou a ser **"Bacurau"** no site, no código e neste documento (M21). Regras e resultados não mudaram: 18 de 18 testes. | Este documento, seção 4.2 |
 
 **Como ver a v0.1 preservada.** O código da v0.1 continua no repositório, na tag `v0.1`: abrir o link da tag acima, clicar em **Code → Download ZIP** e abrir o `index.html` dessa pasta. O documento da v0.1 ([ENTREGA_2_V01.md](ENTREGA_2_V01.md)) **não foi alterado**: os resultados registrados lá são os da v0.1. O GitHub Pages publica só a versão mais recente (v0.2).
 
@@ -76,7 +77,7 @@ Para verificar, atualizamos os testes que já existiam e criamos 7 casos novos: 
 | M3 | **Janela do ponto (RN01)** | Sexta e sábado, das 22h00 às 23h59. 00h00 já era inativo. | **Todos os dias, das 22h00 até 01h29.** 01h30 já é inativo. | Atender a dispersão de todos os dias e de quem sai depois da meia-noite. | CA03 (22h00 ativo), CA09 (21h59 inativo), CA13 (00h00 agora ativo), CA15 (01h29 ativo), CA16 (01h30 inativo). |
 | M4 | Função `pontoAtivo()` (`janela.js`) | `pontoAtivo(dia, minutos)`: dia 5 ou 6 **e** minutos ≥ 1320. | `pontoAtivo(minutos)`: minutos ≥ 1320 **ou** minutos < 90. | A janela atravessa a meia-noite, então são dois trechos ligados por "ou". | CA13 a CA16; troca proposital de `<` por `<=` fez o CA16 falhar (seção 9.3). |
 | M5 | Consulta de madrugada (`horarios.js`) | O horário da consulta não passava da meia-noite (o ponto fechava às 00h). | Nova função `minutosDaNoite()`: horário antes do meio-dia ganha +24h, como já acontecia com as saídas. | Sem isso, às 00h40 o sistema mostraria 22h20 como "próximo" e uma espera negativa. | CA14 (00h40 → 01h00, 20 min); sem a função, CA13 a CA15 falham (seção 9.3). |
-| M6 | Saídas simuladas (`dados.js`) | Última saída: 00h20 (CJ-01) e 00h30 (CJ-02). | **CJ-01 ganha 01h00 e CJ-02 ganha 01h20.** | Com o ponto até 01h30, era preciso haver corujão depois da meia-noite. | CA14 (01h00) e CA15 (depois de 01h20 → app). |
+| M6 | Saídas simuladas (`dados.js`) | Última saída: 00h20 (CJ-01) e 00h30 (CJ-02). | **CJ-01 ganha 01h00 e CJ-02 ganha 01h20.** | Com o ponto até 01h30, era preciso haver Bacurau depois da meia-noite. | CA14 (01h00) e CA15 (depois de 01h20 → app). |
 | M7 | Consulta sem o dia (`consulta.js`, RF02) | `consultar(bairro, dia, horario)`; o dia era validado. | `consultar(bairro, horario)`; o dia saiu da regra e da tela. | O dia não muda mais o resultado; manter o campo confundiria o usuário. | Todos os testes passaram a usar só bairro e horário (18 de 18). |
 | M8 | **CA08** | Quinta, 23h00 → **Inativo**. | **15h00 → Inativo.** Quinta às 23h00 agora é **Ativo**. | Com a RN01 nova, o dia não deixa o ponto inativo; o caso "fora da janela" passou a ser um horário da tarde. | `testes.html`. |
 | M9 | Mensagem do ponto inativo | "O Ponto Seguro funciona só na sexta e no sábado, das 22h às 00h." | "O Ponto Seguro funciona todos os dias, das 22h até 01h30." | Acompanhar a RN01 nova. | CA08, CA16, TM04. |
@@ -89,13 +90,14 @@ Para verificar, atualizamos os testes que já existiam e criamos 7 casos novos: 
 | # | Item | Antes (v0.1) | Depois (v0.2) | Justificativa | Como foi verificado |
 |---|---|---|---|---|---|
 | M13 | Organização da página | Página longa: abertura, problema, como funciona, consulta, mapa e rodapé. A consulta ficava no meio. | **4 telas com abas fixas embaixo:** Consultar (abre primeiro), Saídas, Mapa e Sobre. | Cara de aplicativo: a tarefa principal fica na primeira tela, sem rolar. | TM08: trocar de aba mostra só a tela escolhida. |
-| M14 | Escolha do bairro (RF01) | Lista suspensa (`select`). | **6 botões de toque**; Madalena e Várzea mostram "só app". | Um toque em vez de abrir uma lista; quem vai para bairro sem corujão já sabe antes de consultar. | CA01 (lista de bairros) e TM01. |
+| M14 | Escolha do bairro (RF01) | Lista suspensa (`select`). | **6 botões de toque**; Madalena e Várzea mostram "só app". | Um toque em vez de abrir uma lista; quem vai para bairro sem Bacurau já sabe antes de consultar. | CA01 (lista de bairros) e TM01. |
 | M15 | Dia e horário (RF02) | Campos Dia e Horário. | Só **Horário**, com o botão **Agora**. | O dia saiu da regra (M7); o botão volta ao horário atual depois de um teste. | TM01 a TM07. |
 | M16 | Status do ponto | Frase na abertura da página. | Pílula **Aberto/Fechado** no topo, visível em todas as abas, e cartão azul na tela Consultar. | Saber na hora se o ponto está funcionando. | Conferido abrindo o site fora da janela (mostra "Fechado" e "Abre às 22h"). |
 | M17 | Rota luminosa na tela Mapa | Só aparecia depois de uma consulta. | Também fica na aba Mapa, abaixo do esquema. | Quem quer só saber o caminho não precisa consultar. | TM08. |
 | M18 | Tempo de espera na tela | Não existia. | "Faltam X minutos" ou "Saindo agora", e o quadro "Espera longa" acima de 30 min. | RF09. | TM01, TM02, TM03. |
 | M19 | Atualização dos arquivos | Arquivos chamados sem versão. | `?v=0.2` no fim dos arquivos `.js` e `.css` (`?v=0.2.1` no CSS e no símbolo depois da troca de cores). | Nos nossos testes, o navegador guardou o `janela.js` antigo e mostrou "Inativo" às 23h45. A versão no endereço obriga o navegador a baixar o arquivo novo. | Depois da mudança, TM02 mostrou "Ativo" com o cache limpo e sem limpar. |
 | M20 | **Paleta de cores** | Azul-marinho de fundo, placas azuis com filete branco, âmbar forte e texto branco-azulado. | **Grafite quente** de fundo, placas escuras com filete creme, âmbar mais suave (cor de latão), texto creme e estados em sálvia (ativo) e terracota (inativo). O símbolo do logo segue as mesmas cores. | A equipe achou o azul genérico, com "cara de IA". A nova paleta mantém a ideia da noite iluminada pelo poste de sódio, com menos saturação e mais contraste confortável para ler à noite. | Conferido nas 4 abas em 390 px; textos continuam legíveis sobre o fundo escuro. |
+| M21 | **Nome das linhas noturnas** | "Corujão" (ex.: "Linha corujão", painel "Corujões"). | **"Bacurau"** ("Linha Bacurau", painel "Linhas Bacurau"). No código, o tipo de resultado `"corujao"` virou `"bacurau"`. Os códigos das linhas simuladas (CJ-01, CJ-02, CJ-03) foram mantidos. | Bacurau é o nome usado no Recife para os ônibus da madrugada, então o usuário reconhece na hora. Os documentos anteriores (Entrega 1 e v0.1) continuam com "corujão", porque são registros preservados. | `testes.html`: 18 de 18. Conferido nas abas Consultar, Saídas e Sobre. Arquivos alterados com `?v=0.2.2` no endereço (M19). |
 
 As fontes, o símbolo e a ideia visual (a noite iluminada pelo poste de sódio e a placa de rua com filete) **foram mantidos**. Mudaram a organização da tela e a paleta (M20), que saiu do azul para o grafite quente com âmbar suave.
 
@@ -109,11 +111,11 @@ As fontes, o símbolo e a ideia visual (a noite iluminada pelo poste de sódio e
 | RF02 | Definir o horário da consulta: usa o relógio do aparelho e permite ajustar. | **Entrada:** horário · **Saída:** horário usado na consulta | RN01 | **Alterado:** o dia saiu |
 | RF03 | Exibir o status do Ponto Seguro. | **Entrada:** horário · **Saída:** "Ativo" ou "Inativo" | RN01, RN02 | Mantido |
 | RF04 | Consultar o transporte por bairro de destino. | **Entrada:** bairro e horário · **Saída:** linha, próximo horário e baia | RN03, RN04 | Mantido |
-| RF05 | Indicar a alternativa por app quando não houver corujão. | **Entrada:** bairro sem linha ou sem saída restante · **Saída:** embarque por app e local | RN05 | Mantido |
+| RF05 | Indicar a alternativa por app quando não houver Bacurau. | **Entrada:** bairro sem linha ou sem saída restante · **Saída:** embarque por app e local | RN05 | Mantido |
 | RF06 | Exibir o guia de rota luminosa até o ponto. | **Entrada:** consulta com o ponto ativo, ou aba Mapa · **Saída:** passos até o ponto | RN06 | Mantido |
 | RF07 | Avisar quando a consulta é feita sem destino ou com horário inválido. | **Entrada:** consulta incompleta · **Saída:** mensagem; nenhum horário | RN03 | Mantido |
 | RF08 | Modo orientador: registrar o tipo de transporte e mostrar a contagem. | **Entrada:** senha e tipo · **Saída:** registro ou acesso negado | RN07 | **Fora da v0.2** |
-| **RF09** | **Exibir o tempo de espera até o próximo corujão e sugerir o app quando a espera é longa.** | **Entrada:** consulta com corujão · **Saída:** "Faltam X minutos" e, acima de 30, a sugestão de app | **RN08** | **Novo** |
+| **RF09** | **Exibir o tempo de espera até o próximo Bacurau e sugerir o app quando a espera é longa.** | **Entrada:** consulta com Bacurau · **Saída:** "Faltam X minutos" e, acima de 30, a sugestão de app | **RN08** | **Novo** |
 
 ### Não funcionais
 
@@ -132,10 +134,10 @@ As fontes, o símbolo e a ideia visual (a noite iluminada pelo poste de sódio e
 | ID | Regra | Situação |
 |---|---|---|
 | **RN01** | **O ponto está ativo todos os dias, das 22h00 até 01h29, incluindo 22h00. Às 01h30 já está inativo. A janela atravessa a meia-noite: de 22h00 a 23h59 e de 00h00 a 01h29.** | **Alterada** (antes: só sexta e sábado, das 22h00 às 23h59) |
-| RN02 | Fora da janela, informa que o ponto está inativo e mostra as opções regulares, **sem** baia nem horário de corujão. | Mantida |
+| RN02 | Fora da janela, informa que o ponto está inativo e mostra as opções regulares, **sem** baia nem horário de Bacurau. | Mantida |
 | RN03 | A consulta só é feita para um bairro cadastrado e com horário válido. Sem destino ou com horário inválido, mostra uma mensagem e nenhum horário. | Mantida |
 | RN04 | O **próximo horário** é a primeira saída igual ou posterior ao horário da consulta. Saídas **e consultas** entre 00h00 e 01h29 pertencem à mesma noite e vêm depois das 23h59. | **Ampliada:** a consulta de madrugada também conta como mesma noite |
-| RN05 | Sem corujão direto, ou sem mais saídas na noite, indica o embarque por app na área junto ao ponto. | Mantida |
+| RN05 | Sem Bacurau direto, ou sem mais saídas na noite, indica o embarque por app na área junto ao ponto. | Mantida |
 | RN06 | Com o ponto ativo, mostra a rota luminosa até o ponto. | Mantida |
 | RN07 | Registro de atendimento só depois da autenticação do orientador. | Fora da v0.2 |
 | **RN08** | **Tempo de espera = próximo horário − horário da consulta, em minutos, contando 00h20 como 24h20. Se for maior que 30, mostra também a sugestão de app com o local. Com 30 ou menos, não sugere. A linha, o horário e a baia continuam na tela.** | **Nova** |
@@ -148,8 +150,8 @@ As fontes, o símbolo e a ideia visual (a noite iluminada pelo poste de sódio e
 | Casa Amarela | CJ-02 | 22h30, 23h30, 00h30, **01h20** | Baia 2 |
 | Afogados | CJ-03 | 22h15, 23h15, 00h15 | Baia 1 |
 | Olinda | CJ-04 | 22h40, 23h50 | Baia 3 |
-| Madalena | Sem corujão direto | — | Embarque por app |
-| Várzea | Sem corujão direto | — | Embarque por app |
+| Madalena | Sem Bacurau direto | — | Embarque por app |
+| Várzea | Sem Bacurau direto | — | Embarque por app |
 
 **Relação entre requisito, regra e critério.**
 - **Limite da espera:** o RF09 pede a espera, e a RN08 define o limite "maior que 30". Por isso o CA02 (30 min) não sugere app e o CA12 (31 min) sugere.
@@ -167,7 +169,7 @@ Os CA01 a CA10 vêm da entrega 1. Na v0.2, CA02 a CA05 ganharam a espera, o CA08
 | CA03 | **22h00** (início da janela). | Consulta Casa Amarela. | Ativo; CJ-02; **22h30**; Baia 2; faltam 30 minutos, sem app. | RF03, RF04, RF09 · RN01, RN04, RN08 |
 | CA04 | 23h00. | Consulta Boa Viagem. | Próximo **23h00**; "Saindo agora"; Baia 1. | RF04, RF09 · RN04, RN08 |
 | CA05 | 23h45. | Consulta Boa Viagem. | Próximo **00h20**; **faltam 35 minutos e sugere app**; Baia 1. | RF04, RF09 · RN04, RN08 |
-| CA06 | 23h00. | Consulta Madalena. | Ativo; sem corujão direto; embarque por app; rota. | RF05, RF06 · RN05, RN06 |
+| CA06 | 23h00. | Consulta Madalena. | Ativo; sem Bacurau direto; embarque por app; rota. | RF05, RF06 · RN05, RN06 |
 | CA07 | 23h55. | Consulta Olinda. | Sem mais saídas da CJ-04 (última 23h50); embarque por app. | RF05 · RN04, RN05 |
 | **CA08** | **15h00 (fora da janela).** | Consulta Boa Viagem. | Inativo; opções regulares; sem baia nem horário. | RF03 · RN01, RN02 |
 | CA09 | **21h59** (um minuto antes). | Consulta Boa Viagem. | Inativo, como no CA08. | RF03 · RN01, RN02 |
@@ -205,7 +207,7 @@ A função `consultar(bairro, horario)`, em `consulta.js`, aplica as regras nest
 |---|---|---|---|---|
 | 1 | Falta o bairro, ou o horário é inválido ou está em branco? | RN03 | `consulta.js`, `horarios.js` | Mensagem de erro |
 | 2 | O horário está fora da janela, que vai das 22h00 até 01h29? | RN01, RN02 | `janela.js` | "Inativo" e opções regulares |
-| 3 | O bairro não tem corujão direto? | RN05 | `consulta.js` | Aplicativo e rota |
+| 3 | O bairro não tem Bacurau direto? | RN05 | `consulta.js` | Aplicativo e rota |
 | 4 | Não há mais saídas na noite? (consulta de madrugada conta +24h) | RN04, RN05 | `horarios.js` | Aplicativo e rota |
 | 5 | Caso contrário, qual é a próxima saída? | RN04 | `horarios.js` | Linha, próximo horário e baia |
 | 6 | A espera até essa saída é maior que 30 minutos? | RN08 | `horarios.js`, `dados.js`, `consulta.js` | Mostra também a sugestão de app. Em todos os casos, mostra a espera. |

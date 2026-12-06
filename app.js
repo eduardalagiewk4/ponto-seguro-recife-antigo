@@ -77,7 +77,7 @@ function mostrarPainel() {
 
   const corpo = document.getElementById("painel-linhas");
   for (const bairro of BAIRROS) {
-    if (!bairro.linha) continue; // sem corujão: aparece na legenda do painel
+    if (!bairro.linha) continue; // sem Bacurau: aparece na legenda do painel
     const saida = ativo ? proximaSaida(bairro.saidas, minutos) : bairro.saidas[0];
     const linha = document.createElement("tr");
 
@@ -124,7 +124,7 @@ function preencherHorario() {
 
 document.getElementById("botao-agora").addEventListener("click", preencherHorario);
 
-// Um bloco "rótulo + valor" (ex.: Linha corujão / CJ-01 ...).
+// Um bloco "rótulo + valor" (ex.: Linha Bacurau / CJ-01 ...).
 function bloco(rotulo, valor) {
   const item = criar("div");
   const dd = criar("dd");
@@ -171,19 +171,19 @@ function mostrarResultado(r, nomeDoBairro) {
   const corpo = criar("div", "bilhete-corpo");
 
   if (r.tipo === "inativo") {
-    // RN02: sem baia e sem horário de corujão.
+    // RN02: sem baia e sem horário de Bacurau.
     corpo.append(criar("p", "bilhete-mensagem", r.mensagem));
     corpo.append(criar("p", "bilhete-texto", r.opcoes));
   }
 
-  if (r.tipo === "corujao") {
+  if (r.tipo === "bacurau") {
     // RN04: próximo horário, linha e baia. RN08: tempo de espera.
     corpo.append(criar("p", "bilhete-rotulo", "Próximo ônibus"));
     corpo.append(criar("p", "bilhete-hora", r.proximaSaida));
     corpo.append(criar("p", "bilhete-espera", textoDaEspera(r.espera)));
     const dados = criar("dl", "bilhete-dados");
     dados.append(
-      bloco("Linha corujão", r.linha),
+      bloco("Linha Bacurau", r.linha),
       bloco("Onde embarcar", criar("span", "placa-baia", r.baia)),
     );
     corpo.append(dados);

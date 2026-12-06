@@ -10,8 +10,8 @@
 // Devolve um objeto com o "tipo" do resultado:
 //   "erro"     -> entrada inválida (RN03)
 //   "inativo"  -> fora da janela (RN01, RN02)
-//   "app"      -> sem corujão, indica aplicativo (RN05)
-//   "corujao"  -> linha, próximo horário, baia e espera (RN04, RN08)
+//   "app"      -> sem Bacurau, indica aplicativo (RN05)
+//   "bacurau"  -> linha, próximo horário, baia e espera (RN04, RN08)
 function consultar(nomeDoBairro, horario) {
   // 1. Validar a entrada (RN03).
   if (!nomeDoBairro) {
@@ -36,12 +36,12 @@ function consultar(nomeDoBairro, horario) {
     };
   }
 
-  // 3. Bairro sem corujão direto: indicar aplicativo (RN05) e a rota (RN06).
+  // 3. Bairro sem Bacurau direto: indicar aplicativo (RN05) e a rota (RN06).
   if (!bairro.linha) {
     return {
       tipo: "app",
       status: "Ativo",
-      motivo: `Não há corujão direto para ${bairro.nome}.`,
+      motivo: `Não há Bacurau direto para ${bairro.nome}.`,
       local: AREA_APP,
       rota: ROTA_LUMINOSA,
     };
@@ -66,10 +66,10 @@ function consultar(nomeDoBairro, horario) {
   const espera = minutosDeEspera(proxima, minutos);
   const sugerirApp = espera > LIMITE_DE_ESPERA;
 
-  // 7. Resultado com corujão: linha, próximo horário, baia, espera e rota
+  // 7. Resultado com Bacurau: linha, próximo horário, baia, espera e rota
   //    (RN04, RN06, RN08). sugestaoApp fica null quando a espera é curta.
   return {
-    tipo: "corujao",
+    tipo: "bacurau",
     status: "Ativo",
     linha: bairro.linha,
     proximaSaida: proxima,

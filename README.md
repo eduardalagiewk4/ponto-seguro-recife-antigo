@@ -1,6 +1,6 @@
 # Ponto Seguro Recife Antigo
 
-Sistema de consulta de mobilidade noturna para quem sai da vida noturna do Bairro do Recife: a partir do bairro de destino, mostra se o Ponto Seguro está ativo, a linha corujão, o próximo horário, quanto tempo falta e a baia de embarque, ou a alternativa por aplicativo (também sugerida quando a espera passa de 30 minutos), e como chegar ao ponto pela rota iluminada.
+Sistema de consulta de mobilidade noturna para quem sai da vida noturna do Bairro do Recife: a partir do bairro de destino, mostra se o Ponto Seguro está ativo, a linha Bacurau, o próximo horário, quanto tempo falta e a baia de embarque, ou a alternativa por aplicativo (também sugerida quando a espera passa de 30 minutos), e como chegar ao ponto pela rota iluminada.
 
 **Fundamentos de Programação — AV2 · Projeto Lentes · ADM Tech, CESAR School**
 **Lente 6 — Noite Segura, Cidade Viva · Squad Vaga-lumes Figitais (Grupo 6)**

@@ -8,7 +8,7 @@
 // =====================================================================
 
 // Bairros de destino atendidos na v0.1 (RF01, RN03).
-// - linha: nome da linha corujão, ou null quando não há corujão direto (RN05)
+// - linha: nome da linha Bacurau, ou null quando não há Bacurau direto (RN05)
 // - saidas: horários de saída em ordem, em qualquer noite (v0.2: todos
 //   os dias). Boa Viagem e Casa Amarela ganharam uma saída de madrugada
 //   porque o ponto agora funciona até 01h30.
